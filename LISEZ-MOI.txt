@@ -1,0 +1,20 @@
+RIZOU ÉCOLAVAGE — APPLICATION WEB MOBILE
+
+Installation / publication :
+1. Décompressez l'archive.
+2. Envoyez index.html, manifest.webmanifest et le dossier assets/ à la racine du dépôt GitHub Pages.
+3. Conservez la structure du dossier assets.
+4. Ouvrez l'adresse GitHub Pages sur l'iPhone et utilisez Partager > Sur l'écran d'accueil.
+
+Fonctions incluses :
+- Accueil noir et or avec photo et indicateurs du jour.
+- Feuille du jour avec photos, client, véhicule, plaque, prestation, date, prix TTC et statut modifiable.
+- Onglet Lavage au centre avec 5 étapes : recherche client, informations client, véhicule, prestation/date, paiement.
+- Dossiers Clients et Services modifiables.
+- Enregistrement local dans le navigateur (localStorage).
+
+Limites importantes :
+- Les données sont stockées sur l'appareil / navigateur utilisé. Il n'y a pas de synchronisation entre plusieurs téléphones ni de compte sécurisé.
+- La recherche par plaque retrouve uniquement les plaques déjà enregistrées dans cette application. Une recherche officielle automatique marque/modèle par immatriculation nécessite un fournisseur externe et une clé API.
+- La photo ajoutée au véhicule est enregistrée localement dans le navigateur. Les photos volumineuses peuvent remplir l'espace de stockage.
+- Aucun onglet Factures et aucune fonction de sauvegarde/export ne sont inclus dans cette version, conformément aux demandes.
