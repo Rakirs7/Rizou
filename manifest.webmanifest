@@ -3,7 +3,7 @@
   "short_name": "RIZOU",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f6faf9",
-  "theme_color": "#f5fbfa",
-  "icons": []
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "lang": "fr"
 }
