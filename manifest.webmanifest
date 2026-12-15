@@ -1,9 +1,1 @@
-{
-  "name": "RIZOU ÉCOLAVAGE",
-  "short_name": "RIZOU",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#111111",
-  "theme_color": "#111111",
-  "lang": "fr"
-}
+{"name":"RIZOU ÉCOLAVAGE","short_name":"RIZOU","start_url":"./","display":"standalone","background_color":"#0b0c0e","theme_color":"#0b0c0e","lang":"fr"}
