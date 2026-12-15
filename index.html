@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<title>RIZOU ÉCOLAVAGE</title>
+<style>
+:root{--bg:#f5f3ee;--ink:#171717;--gold:#c6a45b;--gold2:#e1c47d;--muted:#77736a;--card:#fff;--line:#e9e4d9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#111;color:#fff;padding:22px 18px 18px;border-bottom:3px solid var(--gold)}
+.brand{font-size:19px;font-weight:800;letter-spacing:1.6px}.brand span{color:var(--gold2)}.sub{font-size:12px;color:#c9c4b8;margin-top:5px}
+main{max-width:900px;margin:auto;padding:18px 15px 95px}.welcome{font-size:22px;font-weight:750;margin:4px 0 3px}.hint{color:var(--muted);font-size:13px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:7px}.gold{color:#98752f}
+.section-title{font-size:17px;font-weight:750;margin:22px 0 11px}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.action{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;font-weight:700;color:#222}.action b{display:block;color:#9b7835;font-size:20px;margin-bottom:7px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:2px solid var(--gold);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:#d7d2c8;font-size:11px;padding:5px 3px;min-width:52px}nav button.active{color:var(--gold2)}nav span{display:block;font-size:19px;margin-bottom:3px}
+button,.primary{cursor:pointer} .primary{background:#171717;color:#f1d38b;border:0;border-radius:10px;padding:12px 15px;font-weight:700}
+input,select{width:100%;padding:12px;border:1px solid #ddd6c8;border-radius:9px;background:#fff;font:inherit;margin:5px 0 12px}
+label{font-size:13px;font-weight:650;color:#514d45}.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.tag{font-size:11px;background:#f4ecd9;color:#866526;padding:5px 8px;border-radius:20px}
+.empty{color:var(--muted);font-size:14px;padding:14px 0}.hidden{display:none}.notice{font-size:12px;color:var(--muted);margin-top:12px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">RIZOU <span>ÉCOLAVAGE</span></div><div class="sub">Lavage automobile à domicile · Espace professionnel</div></header>
+<main id="app">
+<section id="dashboard">
+<div class="welcome">Bonjour 👋</div><div class="hint">Voici le résumé de votre activité.</div>
+<div class="stats">
+<div class="stat"><small>Réservations</small><strong id="statBookings">3</strong></div>
+<div class="stat"><small>Clients</small><strong id="statClients">12</strong></div>
+<div class="stat"><small>Chiffre d'affaires</small><strong class="gold">540 €</strong></div>
+<div class="stat"><small>Missions du jour</small><strong>2</strong></div>
+</div>
+<div class="section-title">Accès rapide</div>
+<div class="actions">
+<button class="action" onclick="show('reservations')"><b>＋</b>Nouvelle réservation</button>
+<button class="action" onclick="show('planning')"><b>▦</b>Voir le planning</button>
+<button class="action" onclick="show('clients')"><b>♙</b>Liste des clients</button>
+<button class="action" onclick="show('services')"><b>✧</b>Prestations</button>
+<button class="action" onclick="show('factures')"><b>▤</b>Facturation</button>
+<button class="action" onclick="show('equipe')"><b>♧</b>Équipe</button>
+</div></section>
+<section id="reservations" class="hidden"><div class="welcome">Réservations</div><div class="hint">Ajoutez et consultez les demandes clients.</div>
+<div class="panel"><div class="section-title" style="margin-top:0">Nouvelle réservation</div>
+<label>Nom du client</label><input id="clientName" placeholder="Ex. Sarah Martin">
+<label>Date</label><input id="bookingDate" type="date">
+<label>Prestation</label><select id="service"><option>Lavage extérieur — 30 €</option><option>Intérieur + extérieur — 60 €</option><option>Nettoyage complet — 90 €</option></select>
+<label>Adresse</label><input id="address" placeholder="Adresse du rendez-vous">
+<button class="primary" onclick="addBooking()">Enregistrer la réservation</button></div>
+<div class="section-title">Demandes enregistrées</div><div class="panel" id="bookingList"></div></section>
+<section id="planning" class="hidden"><div class="welcome">Planning</div><div class="hint">Organisation des rendez-vous et des missions.</div><div class="panel" id="planningList"></div></section>
+<section id="clients" class="hidden"><div class="welcome">Clients</div><div class="hint">Retrouvez les clients enregistrés.</div><div class="panel"><div class="item"><b>Sarah Martin</b><div class="hint">Argenteuil · 3 prestations</div></div><div class="item"><b>Karim Benali</b><div class="hint">Bezons · 2 prestations</div></div><div class="item"><b>Julie Robert</b><div class="hint">Colombes · 1 prestation</div></div></div></section>
+<section id="services" class="hidden"><div class="welcome">Prestations & tarifs</div><div class="hint">Vos services proposés aux clients.</div><div class="panel"><div class="item row"><b>Lavage extérieur</b><strong>30 €</strong></div><div class="item row"><b>Intérieur + extérieur</b><strong>60 €</strong></div><div class="item row"><b>Nettoyage complet</b><strong>90 €</strong></div></div></section>
+<section id="factures" class="hidden"><div class="welcome">Facturation</div><div class="hint">Suivi simple des factures.</div><div class="panel"><div class="item row"><span>Facture #2026-001</span><span class="tag">Payée · 60 €</span></div><div class="item row"><span>Facture #2026-002</span><span class="tag">En attente · 90 €</span></div><div class="notice">Démonstration : les données affichées sont fictives.</div></div></section>
+<section id="equipe" class="hidden"><div class="welcome">Équipe</div><div class="hint">Accès par rôle.</div><div class="panel"><div class="item"><b>Administrateur</b><div class="hint">Gestion complète de l'application</div></div><div class="item"><b>Manager</b><div class="hint">Planning, réservations et équipe</div></div><div class="item"><b>Employé</b><div class="hint">Missions et rendez-vous assignés</div></div><div class="notice">Les espaces sont présentés en mode démonstration ; aucun compte réel n'est connecté.</div></div></section>
+</main>
+<nav>
+<button class="active" data-page="dashboard" onclick="show('dashboard')"><span>⌂</span>Accueil</button>
+<button data-page="reservations" onclick="show('reservations')"><span>＋</span>Réservations</button>
+<button data-page="planning" onclick="show('planning')"><span>▦</span>Planning</button>
+<button data-page="clients" onclick="show('clients')"><span>♙</span>Clients</button>
+<button data-page="equipe" onclick="show('equipe')"><span>☷</span>Équipe</button>
+</nav>
+<script>
+let bookings=[{name:"Sarah Martin",date:"Aujourd'hui",service:"Intérieur + extérieur — 60 €",address:"Argenteuil"},{name:"Karim Benali",date:"Demain",service:"Lavage extérieur — 30 €",address:"Bezons"},{name:"Julie Robert",date:"Vendredi",service:"Nettoyage complet — 90 €",address:"Colombes"}];
+function show(page){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(page).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()}
+function render(){let html=bookings.map(b=>`<div class="item"><div class="row"><b>${esc(b.name)}</b><span class="tag">${esc(b.date)}</span></div><div class="hint" style="margin:5px 0 0">${esc(b.service)} · ${esc(b.address||"Adresse à préciser")}</div></div>`).join('')||'<div class="empty">Aucune réservation pour le moment.</div>';document.getElementById('bookingList').innerHTML=html;document.getElementById('planningList').innerHTML=html;document.getElementById('statBookings').textContent=bookings.length}
+function addBooking(){let name=document.getElementById('clientName').value.trim(),date=document.getElementById('bookingDate').value,service=document.getElementById('service').value,address=document.getElementById('address').value.trim();if(!name||!date){alert('Indiquez le nom du client et la date.');return}bookings.unshift({name,date,service,address});['clientName','bookingDate','address'].forEach(id=>document.getElementById(id).value='');render();alert('Réservation enregistrée sur cette démonstration.')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
