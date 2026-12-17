@@ -1,142 +1,487 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#087653">
 <title>RIZOU ÉCOLAVAGE</title>
 <style>
-:root {
-  --vert: #087653;
-  --vert-clair: #e9f5ef;
-  --fond: #f5f8f6;
-  --texte: #19352b;
+:root{
+ --green:#087653;
+ --green2:#075b40;
+ --pale:#e9f5ef;
+ --bg:#f5f8f6;
+ --ink:#19352b;
+ --muted:#7b8981;
+ --line:#e6eee8;
+ --white:#fff;
+ --red:#b64036;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--fond);
-  color: var(--texte);
-  font-family: Arial, sans-serif;
-}
-header {
-  background: white;
-  padding: 20px;
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  border-bottom: 1px solid #e8eee9;
-}
-.logo {
-  color: var(--vert);
-  font-size: 22px;
-  font-weight: 900;
-}
-.subtitle { color: #718078; font-size: 12px; margin-top: 5px; }
-main { padding: 16px; padding-bottom: 100px; max-width: 650px; margin: auto; }
-h2 { font-size: 21px; }
-.card {
-  background: white;
-  border-radius: 17px;
-  padding: 17px;
-  margin-bottom: 14px;
-  box-shadow: 0 3px 14px #183e3010;
-}
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.stat { background: var(--vert-clair); padding: 16px; border-radius: 15px; }
-.stat strong { display: block; color: var(--vert); font-size: 23px; margin-top: 8px; }
-.stat span { font-size: 12px; color: #718078; }
-label { display: block; font-size: 13px; font-weight: bold; margin: 13px 0 6px; }
-input, select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #dce7df;
-  border-radius: 11px;
-  background: white;
-  font-size: 15px;
-}
-button {
-  border: 0;
-  border-radius: 11px;
-  padding: 13px;
-  font-weight: bold;
-  cursor: pointer;
-}
-.primary { background: var(--vert); color: white; width: 100%; margin-top: 14px; }
-.secondary { background: var(--vert-clair); color: var(--vert); }
-.hidden { display: none !important; }
-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: white;
-  display: flex;
-  justify-content: space-around;
-  padding: 10px 3px;
-  padding-bottom: calc(10px + env(safe-area-inset-bottom));
-  box-shadow: 0 -4px 20px #0000000c;
-}
-nav button { background: transparent; color: #718078; font-size: 11px; flex: 1; }
-nav button.active { color: var(--vert); }
-nav .wash { background: var(--vert); color: white; border-radius: 14px; }
-.item { padding: 13px; border: 1px solid #e8eee9; border-radius: 12px; margin: 10px 0; }
-.muted { color: #718078; font-size: 12px; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:#fff;padding:18px 17px 14px;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:900;color:var(--green);letter-spacing:.4px}
+.sub{font-size:11px;color:var(--muted);margin-top:4px}
+main{max-width:680px;margin:auto;padding:17px 14px 105px}
+h2{font-size:22px;margin:9px 0 17px}
+h3{font-size:16px;margin:0 0 13px}
+p{line-height:1.45}
+.card{background:white;border-radius:17px;padding:17px;margin-bottom:14px;box-shadow:0 3px 14px #183e3009}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
+.stat{background:var(--pale);padding:15px;border-radius:15px}
+.stat span{font-size:12px;color:var(--muted)}
+.stat strong{display:block;color:var(--green);font-size:23px;margin-top:8px;overflow-wrap:anywhere}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #dce7df;border-radius:11px;background:white;font-size:15px;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+button{border:0;border-radius:11px;padding:12px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.primary{background:var(--green);color:white;width:100%;margin-top:14px}
+.secondary{background:var(--pale);color:var(--green)}
+.danger{background:#fff0ee;color:var(--red)}
+.small{padding:9px 11px;font-size:12px}
+.hidden{display:none!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;align-items:center;padding:8px 3px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #0000000c;z-index:10}
+nav button{flex:1;background:transparent;color:var(--muted);font-size:11px;padding:8px 3px;line-height:1.5}
+nav button.active{color:var(--green);font-weight:900}
+nav .wash{background:var(--green);color:white;border-radius:14px;max-width:90px;padding:11px 5px}
+.item{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0;background:#fff}
+.itemtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:900;color:var(--green);font-size:19px;white-space:nowrap}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.pill{display:inline-block;padding:6px 9px;border-radius:30px;background:var(--pale);color:var(--green);font-size:11px;font-weight:700}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.actions button{flex:1}
+.empty{text-align:center;color:var(--muted);padding:23px 8px;font-size:13px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.result{padding:11px;border:1px solid var(--line);border-radius:10px;margin-top:7px;cursor:pointer}
+.result:active{background:var(--pale)}
+.sectionTitle{display:flex;justify-content:space-between;align-items:center}
+.notice{background:#fff8e9;color:#77551c;padding:11px;border-radius:10px;font-size:12px;line-height:1.5}
+.logoCar{width:43px;height:35px;border-radius:10px;background:var(--pale);display:flex;align-items:center;justify-content:center;color:var(--green);font-weight:900}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo">RIZOU ÉCOLAVAGE</div>
-  <div class="subtitle">L'excellence du nettoyage automobile</div>
+ <div class="brand">RIZOU ÉCOLAVAGE</div>
+ <div class="sub">L'excellence du nettoyage automobile</div>
 </header>
 
 <main>
+
+<!-- ACCUEIL -->
 <section id="home">
-  <h2>Bonjour 👋</h2>
-  <div class="stats">
-    <div class="stat"><span>Prestations du jour</span><strong id="homeCount">0</strong></div>
-    <div class="stat"><span>Chiffre d'affaires</span><strong id="homeTotal">0 €</strong></div>
+ <h2>Bonjour 👋</h2>
+ <div class="stats">
+  <div class="stat"><span>Prestations aujourd'hui</span><strong id="homeCount">0</strong></div>
+  <div class="stat"><span>Chiffre d'affaires TTC</span><strong id="homeTotal">0 €</strong></div>
+ </div>
+ <div class="card">
+  <h3>Bienvenue dans votre espace</h3>
+  <p class="muted">Retrouvez votre activité et gérez vos prestations simplement.</p>
+  <button class="primary" onclick="showPage('lavage')">＋ Nouvelle prestation</button>
+ </div>
+ <div class="card">
+  <div class="sectionTitle"><h3>Dernières prestations</h3><span class="pill">Aujourd'hui</span></div>
+  <div id="recent"></div>
+ </div>
+ <div class="card">
+  <h3>Accès rapide</h3>
+  <div class="grid2">
+   <button class="secondary" onclick="showPage('day')">Feuille du jour</button>
+   <button class="secondary" onclick="showPage('clients')">Mes clients</button>
   </div>
-  <div class="card">
-    <h3>Bienvenue</h3>
-    <p class="muted">Gérez votre activité de nettoyage automobile.</p>
-    <button class="primary" onclick="showPage('lavage')">＋ Nouvelle prestation</button>
-  </div>
+ </div>
 </section>
 
+<!-- FEUILLE DU JOUR -->
 <section id="day" class="hidden">
-  <h2>Feuille du jour</h2>
-  <div class="stats">
-    <div class="stat"><span>Nombre de lavages</span><strong id="dayCount">0</strong></div>
-    <div class="stat"><span>Total TTC</span><strong id="dayTotal">0 €</strong></div>
+ <h2>Feuille du jour</h2>
+ <div class="stats">
+  <div class="stat"><span>Nombre de prestations</span><strong id="dayCount">0</strong></div>
+  <div class="stat"><span>Total TTC</span><strong id="dayTotal">0 €</strong></div>
+ </div>
+ <div class="card">
+  <div class="sectionTitle">
+   <h3>Prestations du jour</h3>
+   <input id="dayDate" type="date" style="width:auto;padding:8px" onchange="renderDay()">
   </div>
-  <div class="card"><div id="washList"></div></div>
+  <div id="washList"></div>
+ </div>
 </section>
 
+<!-- LAVAGE -->
 <section id="lavage" class="hidden">
-  <h2>Nouvelle prestation</h2>
-  <div id="lavageForm"></div>
+ <h2 id="washTitle">Nouvelle prestation</h2>
+ <input type="hidden" id="editWashId">
+
+ <div class="card">
+  <h3>1. Informations client</h3>
+  <label>Rechercher un client existant</label>
+  <input id="clientSearch" placeholder="Nom ou téléphone" oninput="findClients()">
+  <div id="clientResults"></div>
+  <label>Nom et prénom</label>
+  <input id="customer" placeholder="Nom du client">
+  <label>Téléphone</label>
+  <input id="phone" placeholder="06..." inputmode="tel">
+ </div>
+
+ <div class="card">
+  <h3>2. Informations véhicule</h3>
+  <label>Immatriculation</label>
+  <input id="plate" placeholder="AA-123-BB" style="text-transform:uppercase">
+  <button class="secondary" style="width:100%;margin-top:9px" onclick="plateLookup()">Rechercher le véhicule</button>
+  <p class="muted" id="plateMessage">La recherche automatique nécessite un fournisseur de données connecté.</p>
+  <div class="grid2">
+   <div><label>Marque</label><input id="make" placeholder="BMW, Renault..."></div>
+   <div><label>Modèle</label><input id="model" placeholder="Clio, Série 1..."></div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>3. Choix de la prestation</h3>
+  <label>Prestation</label>
+  <select id="service" onchange="servicePrice()">
+   <option value="Lavage extérieur">Lavage extérieur</option>
+   <option value="Nettoyage intérieur">Nettoyage intérieur</option>
+   <option value="Lavage complet">Lavage complet</option>
+   <option value="Détachage des sièges">Détachage des sièges</option>
+   <option value="Nettoyage des moquettes">Nettoyage des moquettes</option>
+   <option value="Polissage">Polissage</option>
+   <option value="Lustrage et finition">Lustrage et finition</option>
+   <option value="Autre prestation">Autre prestation</option>
+  </select>
+  <label>Prix TTC (€)</label>
+  <input id="price" type="number" min="0" step="0.01" placeholder="60" oninput="calculate()">
+  <label>Taux de TVA</label>
+  <select id="vat" onchange="calculate()">
+   <option value="20">20 %</option>
+   <option value="10">10 %</option>
+   <option value="5.5">5,5 %</option>
+   <option value="0">0 %</option>
+  </select>
+  <div class="item" id="calculation">HT : 0,00 € · TVA : 0,00 € · TTC : 0,00 €</div>
+  <label>Moyen de paiement</label>
+  <select id="payment">
+   <option>Carte bancaire</option>
+   <option>Espèces</option>
+   <option>Virement bancaire</option>
+   <option>PayPal</option>
+  </select>
+  <label>Note (facultatif)</label>
+  <textarea id="note" rows="2" placeholder="Informations complémentaires"></textarea>
+  <button class="primary" onclick="saveWash()">VALIDER LA PRESTATION</button>
+  <button class="secondary" style="width:100%;margin-top:8px" onclick="resetWash()">Annuler</button>
+ </div>
 </section>
 
+<!-- CLIENTS -->
 <section id="clients" class="hidden">
-  <h2>Mes clients</h2>
-  <div class="card">
-    <label>Nom du client</label>
-    <input id="newName" placeholder="Nom et prénom">
-    <label>Téléphone</label>
-    <input id="newPhone" placeholder="Téléphone">
-    <button class="primary" onclick="addClient()">Enregistrer le client</button>
-  </div>
-  <div class="card"><div id="clientList"></div></div>
+ <h2>Mes clients</h2>
+ <div class="card">
+  <h3 id="clientFormTitle">Ajouter un client</h3>
+  <input type="hidden" id="clientEditId">
+  <label>Nom et prénom</label>
+  <input id="newName" placeholder="Nom du client">
+  <label>Téléphone</label>
+  <input id="newPhone" placeholder="Téléphone" inputmode="tel">
+  <button class="primary" onclick="saveClient()">Enregistrer le client</button>
+  <button class="secondary hidden" id="cancelClientEdit" style="width:100%;margin-top:8px" onclick="cancelClientEdit()">Annuler la modification</button>
+ </div>
+ <div class="card">
+  <h3>Répertoire clients</h3>
+  <input id="directorySearch" placeholder="Rechercher un client..." oninput="renderClients()">
+  <div id="clientList"></div>
+ </div>
 </section>
+
 </main>
 
 <nav>
-  <button id="nav-home" class="active" onclick="showPage('home')">⌂<br>Accueil</button>
-  <button id="nav-day" onclick="showPage('day')">▤<br>Feuille du jour</button>
-  <button id="nav-lavage" class="wash" onclick="showPage('lavage')">＋<br>LAVAGE</button>
-  <button id="nav-clients" onclick="showPage('clients')">♙<br>Clients</button>
+ <button id="nav-home" class="active" onclick="showPage('home')">⌂<br>Accueil</button>
+ <button id="nav-day" onclick="showPage('day')">▤<br>Feuille du jour</button>
+ <button id="nav-lavage" class="wash" onclick="showPage('lavage')">＋<br>LAVAGE</button>
+ <button id="nav-clients" onclick="showPage('clients')">♙<br>Clients</button>
 </nav>
+
+<script>
+const STORAGE_KEY="rizou_ecolavage_complete_v1";
+let db={clients:[],washes:[]};
+try{
+ const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+ if(stored && Array.isArray(stored.clients) && Array.isArray(stored.washes)) db=stored;
+}catch(e){console.warn("Données locales illisibles",e)}
+
+function persist(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
+ }catch(e){
+  alert("Impossible de sauvegarder les données sur cet appareil.");
+ }
+ refresh();
+}
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function money(n){
+ return Number(n||0).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+}
+function today(){
+ const d=new Date();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function showPage(page){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ document.getElementById("nav-"+page).classList.add("active");
+ if(page==="lavage" && !document.getElementById("editWashId").value) resetWash();
+ if(page==="clients") renderClients();
+ if(page==="day") renderDay();
+ refreshHome();
+ window.scrollTo(0,0);
+}
+
+function calculate(){
+ const p=Number(document.getElementById("price").value)||0;
+ const r=Number(document.getElementById("vat").value)||0;
+ const ht=p/(1+r/100);
+ const tax=p-ht;
+ document.getElementById("calculation").textContent=
+ "HT : "+money(ht)+" · TVA : "+money(tax)+" · TTC : "+money(p);
+}
+function servicePrice(){
+ const prices={
+ "Lavage extérieur":30,
+ "Nettoyage intérieur":50,
+ "Lavage complet":60,
+ "Détachage des sièges":40,
+ "Nettoyage des moquettes":30,
+ "Polissage":100,
+ "Lustrage et finition":50,
+ "Autre prestation":0
+ };
+ document.getElementById("price").value=prices[document.getElementById("service").value];
+ calculate();
+}
+function findClients(){
+ const q=document.getElementById("clientSearch").value.toLowerCase().trim();
+ const matches=db.clients.filter(c=>(c.name+" "+(c.phone||"")).toLowerCase().includes(q)).slice(0,7);
+ document.getElementById("clientResults").innerHTML=matches.map(c=>
+ `<div class="result" onclick="chooseClient(${c.id})"><strong>${esc(c.name)}</strong><div class="muted">${esc(c.phone||"")}</div></div>`
+ ).join("");
+}
+function chooseClient(id){
+ const c=db.clients.find(x=>x.id===id);
+ if(!c)return;
+ document.getElementById("customer").value=c.name;
+ document.getElementById("phone").value=c.phone||"";
+ document.getElementById("clientResults").innerHTML="";
+}
+function plateLookup(){
+ const plate=document.getElementById("plate").value.trim().toUpperCase();
+ if(!plate){alert("Saisis une immatriculation.");return}
+ document.getElementById("plate").value=plate;
+ document.getElementById("plateMessage").textContent=
+ "La connexion à un fournisseur officiel de données d'immatriculation n'est pas encore configurée. Tu peux saisir la marque et le modèle manuellement.";
+}
+function resetWash(){
+ document.getElementById("washTitle").textContent="Nouvelle prestation";
+ document.getElementById("editWashId").value="";
+ ["customer","phone","plate","make","model","price","note","clientSearch"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("service").selectedIndex=0;
+ document.getElementById("vat").value="20";
+ document.getElementById("payment").selectedIndex=0;
+ document.getElementById("plateMessage").textContent="La recherche automatique nécessite un fournisseur de données connecté.";
+ document.getElementById("clientResults").innerHTML="";
+ calculate();
+}
+function saveWash(){
+ const name=document.getElementById("customer").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const price=Number(document.getElementById("price").value);
+ if(!name){alert("Indique le nom du client.");return}
+ if(!Number.isFinite(price)||price<=0){alert("Indique un prix TTC valide.");return}
+ const vat=Number(document.getElementById("vat").value);
+ const ht=price/(1+vat/100);
+ const id=Number(document.getElementById("editWashId").value);
+ const old=id?db.washes.find(w=>w.id===id):null;
+ const item={
+  id:id||Date.now(),
+  date:old?old.date:today(),
+  name,phone,
+  plate:document.getElementById("plate").value.trim().toUpperCase(),
+  make:document.getElementById("make").value.trim(),
+  model:document.getElementById("model").value.trim(),
+  service:document.getElementById("service").value,
+  price,vat,ht,tax:price-ht,
+  payment:document.getElementById("payment").value,
+  note:document.getElementById("note").value.trim(),
+  status:old?old.status:"À faire"
+ };
+ if(old) Object.assign(old,item);
+ else db.washes.unshift(item);
+
+ let client=db.clients.find(c=>phone && c.phone===phone);
+ if(client){client.name=name}
+ else if(!db.clients.some(c=>c.name.toLowerCase()===name.toLowerCase() && c.phone===phone)){
+  db.clients.push({id:Date.now()+1,name,phone});
+ }
+ persist();
+ alert(old?"Prestation modifiée !":"Prestation enregistrée !");
+ resetWash();
+ showPage("day");
+}
+function editWash(id){
+ const w=db.washes.find(x=>x.id===id);
+ if(!w)return;
+ showPage("lavage");
+ document.getElementById("washTitle").textContent="Modifier la prestation";
+ document.getElementById("editWashId").value=w.id;
+ document.getElementById("customer").value=w.name;
+ document.getElementById("phone").value=w.phone||"";
+ document.getElementById("plate").value=w.plate||"";
+ document.getElementById("make").value=w.make||"";
+ document.getElementById("model").value=w.model||"";
+ document.getElementById("service").value=w.service;
+ document.getElementById("price").value=w.price;
+ document.getElementById("vat").value=String(w.vat);
+ document.getElementById("payment").value=w.payment;
+ document.getElementById("note").value=w.note||"";
+ calculate();
+}
+function removeWash(id){
+ if(!confirm("Supprimer définitivement cette prestation ?"))return;
+ db.washes=db.washes.filter(w=>w.id!==id);
+ persist();
+}
+function changeStatus(id,status){
+ const w=db.washes.find(x=>x.id===id);
+ if(!w)return;
+ w.status=status;
+ persist();
+}
+function renderDay(){
+ const date=document.getElementById("dayDate").value||today();
+ const list=db.washes.filter(w=>w.date===date);
+ const total=list.reduce((s,w)=>s+Number(w.price),0);
+ document.getElementById("dayCount").textContent=list.length;
+ document.getElementById("dayTotal").textContent=money(total);
+ document.getElementById("washList").innerHTML=list.length?list.map(w=>`
+ <div class="item">
+  <div class="itemtop">
+   <strong>${esc(w.name)}</strong>
+   <span class="price">${money(w.price)}</span>
+  </div>
+  <p class="muted">${esc(w.phone||"")} ${w.plate?" · "+esc(w.plate):""}</p>
+  <div style="display:flex;align-items:center;gap:10px">
+   <div class="logoCar">${esc((w.make||"AUTO").slice(0,4).toUpperCase())}</div>
+   <div><strong>${esc(w.make||"Véhicule")} ${esc(w.model||"")}</strong><div class="muted">${esc(w.service)}</div></div>
+  </div>
+  <p><span class="pill">${esc(w.status)}</span></p>
+  <div class="muted">Paiement : ${esc(w.payment)}</div>
+  ${w.note?`<p class="muted">Note : ${esc(w.note)}</p>`:""}
+  <div class="actions">
+   <button class="secondary small" onclick="changeStatus(${w.id},'À faire')">À faire</button>
+   <button class="secondary small" onclick="changeStatus(${w.id},'En cours')">En cours</button>
+   <button class="secondary small" onclick="changeStatus(${w.id},'Terminée')">Terminée</button>
+  </div>
+  <div class="actions">
+   <button class="secondary small" onclick="editWash(${w.id})">Modifier</button>
+   <button class="secondary small" onclick="createInvoice(${w.id})">Facture</button>
+   <button class="danger small" onclick="removeWash(${w.id})">Supprimer</button>
+  </div>
+ </div>`).join(""):'<div class="empty">Aucune prestation pour cette date.</div>';
+}
+function saveClient(){
+ const name=document.getElementById("newName").value.trim();
+ const phone=document.getElementById("newPhone").value.trim();
+ const id=Number(document.getElementById("clientEditId").value);
+ if(!name){alert("Indique le nom du client.");return}
+ if(phone && db.clients.some(c=>c.phone===phone && c.id!==id)){
+  alert("Ce numéro de téléphone est déjà enregistré.");return;
+ }
+ if(id){
+  const c=db.clients.find(x=>x.id===id);
+  if(c){c.name=name;c.phone=phone}
+ }else{
+  db.clients.push({id:Date.now(),name,phone});
+ }
+ cancelClientEdit();
+ persist();
+ alert(id?"Client modifié !":"Client ajouté !");
+}
+function editClient(id){
+ const c=db.clients.find(x=>x.id===id);
+ if(!c)return;
+ document.getElementById("clientEditId").value=c.id;
+ document.getElementById("newName").value=c.name;
+ document.getElementById("newPhone").value=c.phone||"";
+ document.getElementById("clientFormTitle").textContent="Modifier le client";
+ document.getElementById("cancelClientEdit").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+function cancelClientEdit(){
+ document.getElementById("clientEditId").value="";
+ document.getElementById("newName").value="";
+ document.getElementById("newPhone").value="";
+ document.getElementById("clientFormTitle").textContent="Ajouter un client";
+ document.getElementById("cancelClientEdit").classList.add("hidden");
+}
+function deleteClient(id){
+ if(!confirm("Supprimer ce client du répertoire ?"))return;
+ db.clients=db.clients.filter(c=>c.id!==id);
+ persist();
+}
+function renderClients(){
+ const q=(document.getElementById("directorySearch").value||"").toLowerCase().trim();
+ const list=db.clients.filter(c=>(c.name+" "+(c.phone||"")).toLowerCase().includes(q));
+ document.getElementById("clientList").innerHTML=list.length?list.map(c=>`
+ <div class="item">
+  <strong>${esc(c.name)}</strong>
+  <p class="muted">${esc(c.phone||"Téléphone non renseigné")}</p>
+  <div class="actions">
+   <button class="secondary small" onclick="editClient(${c.id})">Modifier</button>
+   <button class="danger small" onclick="deleteClient(${c.id})">Supprimer</button>
+  </div>
+ </div>`).join(""):'<div class="empty">Aucun client enregistré.</div>';
+}
+function createInvoice(id){
+ const w=db.washes.find(x=>x.id===id);
+ if(!w)return;
+ const win=window.open("","_blank");
+ if(!win){alert("Autorise les fenêtres pop-up pour imprimer la facture.");return}
+ const html=`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Facture RIZOU</title>
+ <style>body{font-family:Arial;padding:35px;color:#19352b}h1{color:#087653}hr{border:0;border-top:1px solid #ddd;margin:22px 0}.total{font-size:22px;font-weight:bold;color:#087653}</style>
+ </head><body>
+ <h1>RIZOU ÉCOLAVAGE</h1><h2>Facture</h2>
+ <p>Date : ${esc(w.date)}</p><p>Client : ${esc(w.name)}</p><p>Téléphone : ${esc(w.phone)}</p>
+ <p>Véhicule : ${esc(w.make)} ${esc(w.model)} ${esc(w.plate)}</p>
+ <p>Prestation : ${esc(w.service)}</p><p>Moyen de paiement : ${esc(w.payment)}</p>
+ <hr><p>Montant HT : ${money(w.ht)}</p><p>TVA (${w.vat} %) : ${money(w.tax)}</p>
+ <p class="total">Total TTC : ${money(w.price)}</p>
+ <script>window.onload=()=>window.print()<\/script></body></html>`;
+ win.document.open();win.document.write(html);win.document.close();
+}
+function refreshHome(){
+ const list=db.washes.filter(w=>w.date===today());
+ document.getElementById("homeCount").textContent=list.length;
+ document.getElementById("homeTotal").textContent=money(list.reduce((s,w)=>s+Number(w.price),0));
+ document.getElementById("recent").innerHTML=list.slice(0,4).map(w=>`
+ <div class="item">
+  <div class="itemtop"><strong>${esc(w.name)}</strong><span class="price">${money(w.price)}</span></div>
+  <div class="muted">${esc(w.service)} · ${esc(w.status)}</div>
+ </div>`).join("")||'<div class="empty">Aucune prestation enregistrée aujourd’hui.</div>';
+}
+function refresh(){
+ refreshHome();
+ renderDay();
+ renderClients();
+}
+document.getElementById("dayDate").value=today();
+calculate();
+refresh();
+</script>
 </body>
 </html>
