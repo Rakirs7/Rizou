@@ -2,486 +2,1309 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#087653">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#69A832">
 <title>RIZOU ÉCOLAVAGE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
 <style>
-:root{
- --green:#087653;
- --green2:#075b40;
- --pale:#e9f5ef;
- --bg:#f5f8f6;
- --ink:#19352b;
- --muted:#7b8981;
- --line:#e6eee8;
- --white:#fff;
- --red:#b64036;
+:root {
+  --green:#69A832;
+  --green-dark:#527f28;
+  --green-light:#edf5e7;
+  --pink:#C52D70;
+  --pink-light:#fcebf2;
+  --dark:#20251F;
+  --grey:#7c8278;
+  --background:#f5f7f3;
+  --white:#fff;
+  --border:#e9ede5;
+  --orange:#bd7a20;
+  --orange-light:#fff3df;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-header{background:#fff;padding:18px 17px 14px;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-.brand{font-size:21px;font-weight:900;color:var(--green);letter-spacing:.4px}
-.sub{font-size:11px;color:var(--muted);margin-top:4px}
-main{max-width:680px;margin:auto;padding:17px 14px 105px}
-h2{font-size:22px;margin:9px 0 17px}
-h3{font-size:16px;margin:0 0 13px}
-p{line-height:1.45}
-.card{background:white;border-radius:17px;padding:17px;margin-bottom:14px;box-shadow:0 3px 14px #183e3009}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
-.stat{background:var(--pale);padding:15px;border-radius:15px}
-.stat span{font-size:12px;color:var(--muted)}
-.stat strong{display:block;color:var(--green);font-size:23px;margin-top:8px;overflow-wrap:anywhere}
-label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #dce7df;border-radius:11px;background:white;font-size:15px;color:var(--ink);outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--green)}
-button{border:0;border-radius:11px;padding:12px 14px;font-weight:700;font-size:13px;cursor:pointer}
-.primary{background:var(--green);color:white;width:100%;margin-top:14px}
-.secondary{background:var(--pale);color:var(--green)}
-.danger{background:#fff0ee;color:var(--red)}
-.small{padding:9px 11px;font-size:12px}
-.hidden{display:none!important}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;align-items:center;padding:8px 3px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #0000000c;z-index:10}
-nav button{flex:1;background:transparent;color:var(--muted);font-size:11px;padding:8px 3px;line-height:1.5}
-nav button.active{color:var(--green);font-weight:900}
-nav .wash{background:var(--green);color:white;border-radius:14px;max-width:90px;padding:11px 5px}
-.item{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0;background:#fff}
-.itemtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.price{font-weight:900;color:var(--green);font-size:19px;white-space:nowrap}
-.muted{color:var(--muted);font-size:12px;line-height:1.6}
-.pill{display:inline-block;padding:6px 9px;border-radius:30px;background:var(--pale);color:var(--green);font-size:11px;font-weight:700}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
-.actions button{flex:1}
-.empty{text-align:center;color:var(--muted);padding:23px 8px;font-size:13px}
-hr{border:0;border-top:1px solid var(--line);margin:14px 0}
-.result{padding:11px;border:1px solid var(--line);border-radius:10px;margin-top:7px;cursor:pointer}
-.result:active{background:var(--pale)}
-.sectionTitle{display:flex;justify-content:space-between;align-items:center}
-.notice{background:#fff8e9;color:#77551c;padding:11px;border-radius:10px;font-size:12px;line-height:1.5}
-.logoCar{width:43px;height:35px;border-radius:10px;background:var(--pale);display:flex;align-items:center;justify-content:center;color:var(--green);font-weight:900}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--background);
+  color:var(--dark);
+  font-family:'Montserrat',sans-serif;
+  padding-bottom:105px;
+}
+
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+
+header {
+  background:white;
+  padding:17px 19px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:.3px;
+}
+
+.logo span { color:var(--green); }
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.header-icon {
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  color:var(--green);
+  background:var(--green-light);
+}
+
+main {
+  max-width:650px;
+  padding:20px 16px;
+  margin:auto;
+}
+
+.page { display:none; }
+.page.active { display:block; }
+
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:29px;
+  margin:5px 0 4px;
+}
+
+.subtitle {
+  color:var(--grey);
+  font-size:12px;
+  line-height:1.6;
+  margin:0 0 20px;
+}
+
+.hero {
+  background:var(--green);
+  color:white;
+  padding:23px;
+  border-radius:22px;
+  margin:17px 0;
+}
+
+.hero h2 {
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  margin:0 0 8px;
+}
+
+.hero p {
+  font-size:12px;
+  line-height:1.6;
+  margin:0;
+  opacity:.95;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+  margin:17px 0 24px;
+}
+
+.stat {
+  background:white;
+  padding:16px;
+  border-radius:17px;
+  border:1px solid var(--border);
+}
+
+.stat small {
+  color:var(--grey);
+  font-size:10px;
+  line-height:1.5;
+}
+
+.stat strong {
+  display:block;
+  font-size:24px;
+  margin-top:7px;
+}
+
+.section-title {
+  font-size:14px;
+  font-weight:800;
+  margin:22px 0 13px;
+}
+
+.grid-actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+}
+
+.quick {
+  background:white;
+  padding:18px;
+  border-radius:17px;
+  border:1px solid var(--border);
+  text-align:left;
+  color:var(--dark);
+}
+
+.quick i {
+  display:block;
+  color:var(--green);
+  width:25px;
+  height:25px;
+  margin-bottom:13px;
+}
+
+.quick strong {
+  display:block;
+  font-size:12px;
+}
+
+.quick small {
+  display:block;
+  color:var(--grey);
+  font-size:10px;
+  margin-top:5px;
+}
+
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:17px;
+  margin-bottom:13px;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:23px 0 13px;
+}
+
+.section-heading strong { font-size:14px; }
+
+.pill {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:6px 9px;
+  border-radius:30px;
+  background:var(--green-light);
+  color:var(--green-dark);
+  font-size:9px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.pill.pending {
+  background:var(--orange-light);
+  color:var(--orange);
+}
+
+.pill.refused {
+  background:var(--pink-light);
+  color:var(--pink);
+}
+
+.pill.progress {
+  background:#e9f1ff;
+  color:#4169a8;
+}
+
+.pill.done {
+  background:var(--green-light);
+  color:var(--green-dark);
+}
+
+button.primary,
+button.secondary,
+button.danger,
+button.neutral {
+  border:0;
+  border-radius:11px;
+  padding:12px 14px;
+  font-size:11px;
+  font-weight:800;
+}
+
+button.primary {
+  background:var(--green);
+  color:white;
+}
+
+button.secondary {
+  background:var(--green-light);
+  color:var(--green-dark);
+}
+
+button.danger {
+  background:var(--pink-light);
+  color:var(--pink);
+}
+
+button.neutral {
+  background:#f0f1ee;
+  color:#555;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.full { width:100%; }
+
+form { display:grid; gap:12px; }
+
+.field label {
+  display:block;
+  font-size:10px;
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width:100%;
+  border:1px solid #e3e8df;
+  background:white;
+  border-radius:11px;
+  padding:13px;
+  font-size:12px;
+  outline:none;
+  color:var(--dark);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color:var(--green);
+}
+
+.field textarea {
+  min-height:70px;
+  resize:vertical;
+}
+
+.two-fields {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.reservation-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:15px;
+  margin-bottom:12px;
+}
+
+.reservation-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:8px;
+}
+
+.reservation-top h3 {
+  font-size:13px;
+  margin:0 0 5px;
+}
+
+.reservation-price {
+  color:var(--green-dark);
+  font-size:17px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.reservation-details {
+  color:var(--grey);
+  font-size:10px;
+  line-height:1.8;
+  margin-top:9px;
+}
+
+.reservation-details b { color:var(--dark); }
+
+.reservation-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+}
+
+.reservation-actions button {
+  flex:1;
+  min-width:90px;
+}
+
+.day-summary {
+  background:var(--green-light);
+  border-radius:17px;
+  padding:16px;
+  margin:17px 0;
+}
+
+.day-summary-title {
+  color:var(--green-dark);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.5px;
+  margin-bottom:12px;
+}
+
+.summary-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:5px 0;
+  font-size:11px;
+}
+
+.summary-row strong { font-size:12px; }
+
+.day-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:15px;
+  margin-bottom:13px;
+  box-shadow:0 3px 12px rgba(30,50,20,.025);
+}
+
+.day-card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.day-time {
+  font-size:16px;
+  font-weight:800;
+}
+
+.vehicle-row {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.vehicle-photo {
+  width:105px;
+  height:83px;
+  border-radius:13px;
+  background:#eef1eb;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  color:var(--green);
+  overflow:hidden;
+}
+
+.vehicle-photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.vehicle-placeholder {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  font-size:9px;
+  font-weight:700;
+}
+
+.vehicle-placeholder svg {
+  width:29px;
+  height:29px;
+}
+
+.vehicle-info { min-width:0; flex:1; }
+
+.vehicle-info h3 {
+  font-size:14px;
+  margin:0 0 5px;
+}
+
+.vehicle-info p {
+  font-size:10px;
+  color:var(--grey);
+  line-height:1.6;
+  margin:0;
+}
+
+.vehicle-price {
+  color:var(--green-dark);
+  font-size:18px;
+  font-weight:800;
+  margin-top:6px;
+}
+
+.source-line {
+  color:var(--grey);
+  font-size:9px;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid #f0f1ee;
+}
+
+.day-actions {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+.day-actions button { flex:1; }
+
+.empty {
+  text-align:center;
+  color:var(--grey);
+  padding:25px 12px;
+  font-size:11px;
+  line-height:1.7;
+  background:white;
+  border-radius:17px;
+  border:1px dashed #dfe5da;
+}
+
+.client-line {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:12px 0;
+  border-bottom:1px solid #f0f1ee;
+}
+
+.client-line:last-child { border-bottom:0; }
+
+.avatar {
+  width:40px;
+  height:40px;
+  border-radius:14px;
+  background:var(--green-light);
+  color:var(--green-dark);
+  display:grid;
+  place-items:center;
+  font-size:14px;
+  font-weight:800;
+  flex-shrink:0;
+}
+
+.client-line strong {
+  font-size:11px;
+}
+
+.client-line small {
+  display:block;
+  color:var(--grey);
+  font-size:10px;
+  margin-top:4px;
+}
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  height:78px;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  border-top:1px solid var(--border);
+  box-shadow:0 -4px 18px rgba(0,0,0,.055);
+  z-index:20;
+  padding:5px 3px 7px;
+}
+
+.nav-item {
+  flex:1;
+  min-width:0;
+  border:0;
+  background:none;
+  color:#858a81;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  font-size:9px;
+  font-weight:700;
+}
+
+.nav-item svg {
+  width:21px;
+  height:21px;
+  stroke-width:1.8;
+}
+
+.nav-item.active { color:var(--green); }
+
+.nav-lavage {
+  color:var(--green);
+  transform:translateY(-10px);
+}
+
+.lavage-icon {
+  width:51px;
+  height:51px;
+  border-radius:17px;
+  background:var(--green);
+  color:white;
+  display:grid;
+  place-items:center;
+  box-shadow:0 5px 14px #69a83244;
+}
+
+.lavage-icon svg {
+  width:27px;
+  height:27px;
+  stroke-width:2;
+}
+
+.nav-reservations svg { color:var(--pink); }
+
+.nav-item span { white-space:nowrap; }
+
+.filter-row {
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding-bottom:5px;
+  margin-bottom:12px;
+}
+
+.filter-button {
+  border:1px solid var(--border);
+  background:white;
+  color:var(--grey);
+  border-radius:30px;
+  padding:9px 12px;
+  font-size:9px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.filter-button.selected {
+  background:var(--green-light);
+  color:var(--green-dark);
+  border-color:#dce9d2;
+}
+
+.notice {
+  font-size:9px;
+  color:var(--grey);
+  line-height:1.6;
+  margin-top:12px;
+}
+
+@media(max-width:370px) {
+  .nav-item { font-size:8px; }
+  .vehicle-photo { width:88px; }
+  .vehicle-info h3 { font-size:12px; }
+}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="brand">RIZOU ÉCOLAVAGE</div>
- <div class="sub">L'excellence du nettoyage automobile</div>
+  <div class="logo">RIZOU <span>ÉCOLAVAGE</span></div>
+  <div class="header-right">
+    <div class="header-icon"><i data-lucide="user-round"></i></div>
+  </div>
 </header>
 
 <main>
 
 <!-- ACCUEIL -->
-<section id="home">
- <h2>Bonjour 👋</h2>
- <div class="stats">
-  <div class="stat"><span>Prestations aujourd'hui</span><strong id="homeCount">0</strong></div>
-  <div class="stat"><span>Chiffre d'affaires TTC</span><strong id="homeTotal">0 €</strong></div>
- </div>
- <div class="card">
-  <h3>Bienvenue dans votre espace</h3>
-  <p class="muted">Retrouvez votre activité et gérez vos prestations simplement.</p>
-  <button class="primary" onclick="showPage('lavage')">＋ Nouvelle prestation</button>
- </div>
- <div class="card">
-  <div class="sectionTitle"><h3>Dernières prestations</h3><span class="pill">Aujourd'hui</span></div>
-  <div id="recent"></div>
- </div>
- <div class="card">
-  <h3>Accès rapide</h3>
-  <div class="grid2">
-   <button class="secondary" onclick="showPage('day')">Feuille du jour</button>
-   <button class="secondary" onclick="showPage('clients')">Mes clients</button>
+<section id="accueil" class="page active">
+  <h1>Bienvenue</h1>
+  <p class="subtitle">Votre espace de gestion RIZOU ÉCOLAVAGE</p>
+
+  <div class="hero">
+    <h2>Un service impeccable.</h2>
+    <p>Retrouvez votre activité, vos clients et vos interventions au même endroit.</p>
   </div>
- </div>
+
+  <div class="stats">
+    <div class="stat">
+      <small>Réservations en attente</small>
+      <strong id="pendingCount">0</strong>
+    </div>
+    <div class="stat">
+      <small>Clients enregistrés</small>
+      <strong id="clientCount">0</strong>
+    </div>
+    <div class="stat">
+      <small>Interventions aujourd'hui</small>
+      <strong id="todayCountHome">0</strong>
+    </div>
+    <div class="stat">
+      <small>Total prévu TTC aujourd'hui</small>
+      <strong id="todayRevenueHome">0 €</strong>
+    </div>
+  </div>
+
+  <div class="section-title">Gestion de l'activité</div>
+  <div class="grid-actions">
+    <button class="quick" onclick="showPage('reservations')">
+      <i data-lucide="calendar-check"></i>
+      <strong>Réservations</strong>
+      <small>Ajouter et gérer les demandes</small>
+    </button>
+    <button class="quick" onclick="showPage('lavage')">
+      <i data-lucide="car-front"></i>
+      <strong>LAVAGE</strong>
+      <small>Prestations et tarifs</small>
+    </button>
+    <button class="quick" onclick="showPage('feuille')">
+      <i data-lucide="clipboard-list"></i>
+      <strong>Feuille du jour</strong>
+      <small>Suivre les interventions</small>
+    </button>
+    <button class="quick" onclick="showPage('clients')">
+      <i data-lucide="users-round"></i>
+      <strong>Clients</strong>
+      <small>Consulter la clientèle</small>
+    </button>
+  </div>
 </section>
 
 <!-- FEUILLE DU JOUR -->
-<section id="day" class="hidden">
- <h2>Feuille du jour</h2>
- <div class="stats">
-  <div class="stat"><span>Nombre de prestations</span><strong id="dayCount">0</strong></div>
-  <div class="stat"><span>Total TTC</span><strong id="dayTotal">0 €</strong></div>
- </div>
- <div class="card">
-  <div class="sectionTitle">
-   <h3>Prestations du jour</h3>
-   <input id="dayDate" type="date" style="width:auto;padding:8px" onchange="renderDay()">
+<section id="feuille" class="page">
+  <h1>Feuille du jour</h1>
+  <p class="subtitle">Toutes les interventions acceptées, classées par heure.</p>
+
+  <div class="field">
+    <label>Choisir une date</label>
+    <input type="date" id="dayPicker">
   </div>
-  <div id="washList"></div>
- </div>
+
+  <div class="stats">
+    <div class="stat">
+      <small>Clients prévus</small>
+      <strong id="dayClientCount">0</strong>
+    </div>
+    <div class="stat">
+      <small>Chiffre d'affaires prévu</small>
+      <strong id="dayRevenue">0 €</strong>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <strong>Les interventions</strong>
+    <span class="pill" id="dayBadge">0 rendez-vous</span>
+  </div>
+
+  <div id="dailyList"></div>
+
+  <div class="day-summary">
+    <div class="day-summary-title">RÉCAPITULATIF DE LA JOURNÉE</div>
+    <div class="summary-row">
+      <span>Total des prestations acceptées</span>
+      <strong id="summaryRevenue">0 € TTC</strong>
+    </div>
+    <div class="summary-row">
+      <span>À faire</span>
+      <strong id="summaryTodo">0</strong>
+    </div>
+    <div class="summary-row">
+      <span>En cours</span>
+      <strong id="summaryProgress">0</strong>
+    </div>
+    <div class="summary-row">
+      <span>Terminées</span>
+      <strong id="summaryDone">0</strong>
+    </div>
+  </div>
 </section>
 
 <!-- LAVAGE -->
-<section id="lavage" class="hidden">
- <h2 id="washTitle">Nouvelle prestation</h2>
- <input type="hidden" id="editWashId">
+<section id="lavage" class="page">
+  <h1>LAVAGE</h1>
+  <p class="subtitle">Choisissez une prestation pour préparer une réservation.</p>
 
- <div class="card">
-  <h3>1. Informations client</h3>
-  <label>Rechercher un client existant</label>
-  <input id="clientSearch" placeholder="Nom ou téléphone" oninput="findClients()">
-  <div id="clientResults"></div>
-  <label>Nom et prénom</label>
-  <input id="customer" placeholder="Nom du client">
-  <label>Téléphone</label>
-  <input id="phone" placeholder="06..." inputmode="tel">
- </div>
-
- <div class="card">
-  <h3>2. Informations véhicule</h3>
-  <label>Immatriculation</label>
-  <input id="plate" placeholder="AA-123-BB" style="text-transform:uppercase">
-  <button class="secondary" style="width:100%;margin-top:9px" onclick="plateLookup()">Rechercher le véhicule</button>
-  <p class="muted" id="plateMessage">La recherche automatique nécessite un fournisseur de données connecté.</p>
-  <div class="grid2">
-   <div><label>Marque</label><input id="make" placeholder="BMW, Renault..."></div>
-   <div><label>Modèle</label><input id="model" placeholder="Clio, Série 1..."></div>
+  <div class="card">
+    <div class="section-title">Lavage extérieur</div>
+    <p class="subtitle">Nettoyage extérieur et finitions.</p>
+    <div class="reservation-price">À partir de 25 €</div>
+    <button class="secondary" onclick="chooseService('Lavage extérieur',25)">Choisir cette prestation</button>
   </div>
- </div>
 
- <div class="card">
-  <h3>3. Choix de la prestation</h3>
-  <label>Prestation</label>
-  <select id="service" onchange="servicePrice()">
-   <option value="Lavage extérieur">Lavage extérieur</option>
-   <option value="Nettoyage intérieur">Nettoyage intérieur</option>
-   <option value="Lavage complet">Lavage complet</option>
-   <option value="Détachage des sièges">Détachage des sièges</option>
-   <option value="Nettoyage des moquettes">Nettoyage des moquettes</option>
-   <option value="Polissage">Polissage</option>
-   <option value="Lustrage et finition">Lustrage et finition</option>
-   <option value="Autre prestation">Autre prestation</option>
-  </select>
-  <label>Prix TTC (€)</label>
-  <input id="price" type="number" min="0" step="0.01" placeholder="60" oninput="calculate()">
-  <label>Taux de TVA</label>
-  <select id="vat" onchange="calculate()">
-   <option value="20">20 %</option>
-   <option value="10">10 %</option>
-   <option value="5.5">5,5 %</option>
-   <option value="0">0 %</option>
-  </select>
-  <div class="item" id="calculation">HT : 0,00 € · TVA : 0,00 € · TTC : 0,00 €</div>
-  <label>Moyen de paiement</label>
-  <select id="payment">
-   <option>Carte bancaire</option>
-   <option>Espèces</option>
-   <option>Virement bancaire</option>
-   <option>PayPal</option>
-  </select>
-  <label>Note (facultatif)</label>
-  <textarea id="note" rows="2" placeholder="Informations complémentaires"></textarea>
-  <button class="primary" onclick="saveWash()">VALIDER LA PRESTATION</button>
-  <button class="secondary" style="width:100%;margin-top:8px" onclick="resetWash()">Annuler</button>
- </div>
+  <div class="card">
+    <div class="section-title">Lavage intérieur</div>
+    <p class="subtitle">Aspiration et nettoyage de l'habitacle.</p>
+    <div class="reservation-price">À partir de 40 €</div>
+    <button class="secondary" onclick="chooseService('Lavage intérieur',40)">Choisir cette prestation</button>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Intérieur + extérieur</div>
+    <p class="subtitle">Nettoyage complet du véhicule.</p>
+    <div class="reservation-price">À partir de 60 €</div>
+    <button class="secondary" onclick="chooseService('Intérieur + extérieur',60)">Choisir cette prestation</button>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Préparation esthétique</div>
+    <p class="subtitle">Nettoyage approfondi et finitions.</p>
+    <div class="reservation-price">À partir de 90 €</div>
+    <button class="secondary" onclick="chooseService('Préparation esthétique',90)">Choisir cette prestation</button>
+  </div>
+
+  <button class="primary full" onclick="showPage('reservations')">
+    <i data-lucide="plus" style="width:15px;height:15px;vertical-align:middle"></i>
+    Ajouter une réservation
+  </button>
+
+  <p class="notice">Les prix affichés sont des exemples de départ. Tu peux les modifier dans le formulaire de réservation.</p>
+</section>
+
+<!-- RESERVATIONS -->
+<section id="reservations" class="page">
+  <h1>Réservations</h1>
+  <p class="subtitle">Ajoutez une demande et gérez les rendez-vous de vos clients.</p>
+
+  <div class="card">
+    <div class="section-title">Nouvelle réservation</div>
+
+    <form id="reservationForm">
+      <div class="field">
+        <label>Nom du client *</label>
+        <input id="clientName" required placeholder="Nom et prénom">
+      </div>
+
+      <div class="two-fields">
+        <div class="field">
+          <label>Téléphone *</label>
+          <input id="clientPhone" type="tel" required placeholder="06...">
+        </div>
+        <div class="field">
+          <label>Origine</label>
+          <select id="bookingSource">
+            <option value="Client enregistré">Client enregistré</option>
+            <option value="Réservation en ligne">Réservation en ligne</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Marque et modèle du véhicule *</label>
+        <input id="vehicle" required placeholder="Ex. Mercedes Classe C">
+      </div>
+
+      <div class="field">
+        <label>Prestation *</label>
+        <select id="service" required>
+          <option value="">Choisir une prestation</option>
+          <option value="Lavage extérieur">Lavage extérieur</option>
+          <option value="Lavage intérieur">Lavage intérieur</option>
+          <option value="Intérieur + extérieur">Intérieur + extérieur</option>
+          <option value="Préparation esthétique">Préparation esthétique</option>
+        </select>
+      </div>
+
+      <div class="two-fields">
+        <div class="field">
+          <label>Date souhaitée *</label>
+          <input id="bookingDate" type="date" required>
+        </div>
+        <div class="field">
+          <label>Heure souhaitée *</label>
+          <input id="bookingTime" type="time" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Prix TTC (€) *</label>
+        <input id="bookingPrice" type="number" min="0" step="0.01" required placeholder="60">
+      </div>
+
+      <div class="field">
+        <label>Adresse ou lieu d'intervention</label>
+        <input id="bookingAddress" placeholder="Adresse du client">
+      </div>
+
+      <div class="field">
+        <label>Notes complémentaires</label>
+        <textarea id="bookingNotes" placeholder="Informations utiles sur le véhicule ou la prestation"></textarea>
+      </div>
+
+      <button class="primary full" type="submit">
+        <i data-lucide="plus" style="width:15px;height:15px;vertical-align:middle"></i>
+        Ajouter la réservation
+      </button>
+    </form>
+  </div>
+
+  <div class="section-heading">
+    <strong>Demandes et réservations</strong>
+    <span class="pill" id="reservationBadge">0 demande</span>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-button selected" data-filter="all" onclick="setFilter('all',this)">Toutes</button>
+    <button class="filter-button" data-filter="pending" onclick="setFilter('pending',this)">En attente</button>
+    <button class="filter-button" data-filter="accepted" onclick="setFilter('accepted',this)">Acceptées</button>
+    <button class="filter-button" data-filter="refused" onclick="setFilter('refused',this)">Refusées</button>
+  </div>
+
+  <div id="reservationList"></div>
 </section>
 
 <!-- CLIENTS -->
-<section id="clients" class="hidden">
- <h2>Mes clients</h2>
- <div class="card">
-  <h3 id="clientFormTitle">Ajouter un client</h3>
-  <input type="hidden" id="clientEditId">
-  <label>Nom et prénom</label>
-  <input id="newName" placeholder="Nom du client">
-  <label>Téléphone</label>
-  <input id="newPhone" placeholder="Téléphone" inputmode="tel">
-  <button class="primary" onclick="saveClient()">Enregistrer le client</button>
-  <button class="secondary hidden" id="cancelClientEdit" style="width:100%;margin-top:8px" onclick="cancelClientEdit()">Annuler la modification</button>
- </div>
- <div class="card">
-  <h3>Répertoire clients</h3>
-  <input id="directorySearch" placeholder="Rechercher un client..." oninput="renderClients()">
-  <div id="clientList"></div>
- </div>
+<section id="clients" class="page">
+  <h1>Clients</h1>
+  <p class="subtitle">Les coordonnées des clients ayant une réservation.</p>
+
+  <div class="field">
+    <label>Rechercher un client</label>
+    <input id="clientSearch" placeholder="Nom ou téléphone...">
+  </div>
+
+  <div class="card" id="clientList"></div>
 </section>
 
 </main>
 
-<nav>
- <button id="nav-home" class="active" onclick="showPage('home')">⌂<br>Accueil</button>
- <button id="nav-day" onclick="showPage('day')">▤<br>Feuille du jour</button>
- <button id="nav-lavage" class="wash" onclick="showPage('lavage')">＋<br>LAVAGE</button>
- <button id="nav-clients" onclick="showPage('clients')">♙<br>Clients</button>
+<!-- NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="accueil" onclick="showPage('accueil')">
+    <i data-lucide="house"></i>
+    <span>Accueil</span>
+  </button>
+
+  <button class="nav-item" data-page="feuille" onclick="showPage('feuille')">
+    <i data-lucide="clipboard-list"></i>
+    <span>Feuille du jour</span>
+  </button>
+
+  <button class="nav-item nav-lavage" data-page="lavage" onclick="showPage('lavage')">
+    <span class="lavage-icon"><i data-lucide="car-front"></i></span>
+    <span>LAVAGE</span>
+  </button>
+
+  <button class="nav-item nav-reservations" data-page="reservations" onclick="showPage('reservations')">
+    <i data-lucide="calendar-check"></i>
+    <span>Réservations</span>
+  </button>
+
+  <button class="nav-item" data-page="clients" onclick="showPage('clients')">
+    <i data-lucide="users-round"></i>
+    <span>Clients</span>
+  </button>
 </nav>
 
 <script>
-const STORAGE_KEY="rizou_ecolavage_complete_v1";
-let db={clients:[],washes:[]};
-try{
- const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
- if(stored && Array.isArray(stored.clients) && Array.isArray(stored.washes)) db=stored;
-}catch(e){console.warn("Données locales illisibles",e)}
+const STORAGE_KEY = "rizou_ecolavage_final_demo_v2";
 
-function persist(){
- try{
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
- }catch(e){
-  alert("Impossible de sauvegarder les données sur cet appareil.");
- }
- refresh();
-}
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function money(n){
- return Number(n||0).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
-}
-function today(){
- const d=new Date();
- return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-}
-function showPage(page){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(page).classList.remove("hidden");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- document.getElementById("nav-"+page).classList.add("active");
- if(page==="lavage" && !document.getElementById("editWashId").value) resetWash();
- if(page==="clients") renderClients();
- if(page==="day") renderDay();
- refreshHome();
- window.scrollTo(0,0);
+let reservations = [];
+let currentFilter = "all";
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  reservations = Array.isArray(saved) ? saved : [];
+} catch (error) {
+  reservations = [];
 }
 
-function calculate(){
- const p=Number(document.getElementById("price").value)||0;
- const r=Number(document.getElementById("vat").value)||0;
- const ht=p/(1+r/100);
- const tax=p-ht;
- document.getElementById("calculation").textContent=
- "HT : "+money(ht)+" · TVA : "+money(tax)+" · TTC : "+money(p);
+function localDateString(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
-function servicePrice(){
- const prices={
- "Lavage extérieur":30,
- "Nettoyage intérieur":50,
- "Lavage complet":60,
- "Détachage des sièges":40,
- "Nettoyage des moquettes":30,
- "Polissage":100,
- "Lustrage et finition":50,
- "Autre prestation":0
- };
- document.getElementById("price").value=prices[document.getElementById("service").value];
- calculate();
-}
-function findClients(){
- const q=document.getElementById("clientSearch").value.toLowerCase().trim();
- const matches=db.clients.filter(c=>(c.name+" "+(c.phone||"")).toLowerCase().includes(q)).slice(0,7);
- document.getElementById("clientResults").innerHTML=matches.map(c=>
- `<div class="result" onclick="chooseClient(${c.id})"><strong>${esc(c.name)}</strong><div class="muted">${esc(c.phone||"")}</div></div>`
- ).join("");
-}
-function chooseClient(id){
- const c=db.clients.find(x=>x.id===id);
- if(!c)return;
- document.getElementById("customer").value=c.name;
- document.getElementById("phone").value=c.phone||"";
- document.getElementById("clientResults").innerHTML="";
-}
-function plateLookup(){
- const plate=document.getElementById("plate").value.trim().toUpperCase();
- if(!plate){alert("Saisis une immatriculation.");return}
- document.getElementById("plate").value=plate;
- document.getElementById("plateMessage").textContent=
- "La connexion à un fournisseur officiel de données d'immatriculation n'est pas encore configurée. Tu peux saisir la marque et le modèle manuellement.";
-}
-function resetWash(){
- document.getElementById("washTitle").textContent="Nouvelle prestation";
- document.getElementById("editWashId").value="";
- ["customer","phone","plate","make","model","price","note","clientSearch"].forEach(id=>document.getElementById(id).value="");
- document.getElementById("service").selectedIndex=0;
- document.getElementById("vat").value="20";
- document.getElementById("payment").selectedIndex=0;
- document.getElementById("plateMessage").textContent="La recherche automatique nécessite un fournisseur de données connecté.";
- document.getElementById("clientResults").innerHTML="";
- calculate();
-}
-function saveWash(){
- const name=document.getElementById("customer").value.trim();
- const phone=document.getElementById("phone").value.trim();
- const price=Number(document.getElementById("price").value);
- if(!name){alert("Indique le nom du client.");return}
- if(!Number.isFinite(price)||price<=0){alert("Indique un prix TTC valide.");return}
- const vat=Number(document.getElementById("vat").value);
- const ht=price/(1+vat/100);
- const id=Number(document.getElementById("editWashId").value);
- const old=id?db.washes.find(w=>w.id===id):null;
- const item={
-  id:id||Date.now(),
-  date:old?old.date:today(),
-  name,phone,
-  plate:document.getElementById("plate").value.trim().toUpperCase(),
-  make:document.getElementById("make").value.trim(),
-  model:document.getElementById("model").value.trim(),
-  service:document.getElementById("service").value,
-  price,vat,ht,tax:price-ht,
-  payment:document.getElementById("payment").value,
-  note:document.getElementById("note").value.trim(),
-  status:old?old.status:"À faire"
- };
- if(old) Object.assign(old,item);
- else db.washes.unshift(item);
 
- let client=db.clients.find(c=>phone && c.phone===phone);
- if(client){client.name=name}
- else if(!db.clients.some(c=>c.name.toLowerCase()===name.toLowerCase() && c.phone===phone)){
-  db.clients.push({id:Date.now()+1,name,phone});
- }
- persist();
- alert(old?"Prestation modifiée !":"Prestation enregistrée !");
- resetWash();
- showPage("day");
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
 }
-function editWash(id){
- const w=db.washes.find(x=>x.id===id);
- if(!w)return;
- showPage("lavage");
- document.getElementById("washTitle").textContent="Modifier la prestation";
- document.getElementById("editWashId").value=w.id;
- document.getElementById("customer").value=w.name;
- document.getElementById("phone").value=w.phone||"";
- document.getElementById("plate").value=w.plate||"";
- document.getElementById("make").value=w.make||"";
- document.getElementById("model").value=w.model||"";
- document.getElementById("service").value=w.service;
- document.getElementById("price").value=w.price;
- document.getElementById("vat").value=String(w.vat);
- document.getElementById("payment").value=w.payment;
- document.getElementById("note").value=w.note||"";
- calculate();
+
+function money(value) {
+  return Number(value || 0).toLocaleString("fr-FR", {
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  }) + " €";
 }
-function removeWash(id){
- if(!confirm("Supprimer définitivement cette prestation ?"))return;
- db.washes=db.washes.filter(w=>w.id!==id);
- persist();
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(reservations));
+  renderAll();
 }
-function changeStatus(id,status){
- const w=db.washes.find(x=>x.id===id);
- if(!w)return;
- w.status=status;
- persist();
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.toggle("active", section.id === page);
+  });
+
+  document.querySelectorAll(".nav-item").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === page);
+  });
+
+  renderAll();
+  window.scrollTo({top:0, behavior:"smooth"});
 }
-function renderDay(){
- const date=document.getElementById("dayDate").value||today();
- const list=db.washes.filter(w=>w.date===date);
- const total=list.reduce((s,w)=>s+Number(w.price),0);
- document.getElementById("dayCount").textContent=list.length;
- document.getElementById("dayTotal").textContent=money(total);
- document.getElementById("washList").innerHTML=list.length?list.map(w=>`
- <div class="item">
-  <div class="itemtop">
-   <strong>${esc(w.name)}</strong>
-   <span class="price">${money(w.price)}</span>
-  </div>
-  <p class="muted">${esc(w.phone||"")} ${w.plate?" · "+esc(w.plate):""}</p>
-  <div style="display:flex;align-items:center;gap:10px">
-   <div class="logoCar">${esc((w.make||"AUTO").slice(0,4).toUpperCase())}</div>
-   <div><strong>${esc(w.make||"Véhicule")} ${esc(w.model||"")}</strong><div class="muted">${esc(w.service)}</div></div>
-  </div>
-  <p><span class="pill">${esc(w.status)}</span></p>
-  <div class="muted">Paiement : ${esc(w.payment)}</div>
-  ${w.note?`<p class="muted">Note : ${esc(w.note)}</p>`:""}
-  <div class="actions">
-   <button class="secondary small" onclick="changeStatus(${w.id},'À faire')">À faire</button>
-   <button class="secondary small" onclick="changeStatus(${w.id},'En cours')">En cours</button>
-   <button class="secondary small" onclick="changeStatus(${w.id},'Terminée')">Terminée</button>
-  </div>
-  <div class="actions">
-   <button class="secondary small" onclick="editWash(${w.id})">Modifier</button>
-   <button class="secondary small" onclick="createInvoice(${w.id})">Facture</button>
-   <button class="danger small" onclick="removeWash(${w.id})">Supprimer</button>
-  </div>
- </div>`).join(""):'<div class="empty">Aucune prestation pour cette date.</div>';
+
+function chooseService(name, price) {
+  showPage("reservations");
+  document.getElementById("service").value = name;
+  document.getElementById("bookingPrice").value = price;
 }
-function saveClient(){
- const name=document.getElementById("newName").value.trim();
- const phone=document.getElementById("newPhone").value.trim();
- const id=Number(document.getElementById("clientEditId").value);
- if(!name){alert("Indique le nom du client.");return}
- if(phone && db.clients.some(c=>c.phone===phone && c.id!==id)){
-  alert("Ce numéro de téléphone est déjà enregistré.");return;
- }
- if(id){
-  const c=db.clients.find(x=>x.id===id);
-  if(c){c.name=name;c.phone=phone}
- }else{
-  db.clients.push({id:Date.now(),name,phone});
- }
- cancelClientEdit();
- persist();
- alert(id?"Client modifié !":"Client ajouté !");
+
+document.getElementById("service").addEventListener("change", function() {
+  const prices = {
+    "Lavage extérieur":25,
+    "Lavage intérieur":40,
+    "Intérieur + extérieur":60,
+    "Préparation esthétique":90
+  };
+
+  if (prices[this.value]) {
+    document.getElementById("bookingPrice").value = prices[this.value];
+  }
+});
+
+document.getElementById("dayPicker").value = localDateString();
+document.getElementById("bookingDate").value = localDateString();
+
+document.getElementById("dayPicker").addEventListener("change", renderDaily);
+document.getElementById("clientSearch").addEventListener("input", renderClients);
+
+document.getElementById("reservationForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const item = {
+    id:Date.now() + Math.floor(Math.random() * 1000),
+    name:document.getElementById("clientName").value.trim(),
+    phone:document.getElementById("clientPhone").value.trim(),
+    source:document.getElementById("bookingSource").value,
+    vehicle:document.getElementById("vehicle").value.trim(),
+    service:document.getElementById("service").value,
+    date:document.getElementById("bookingDate").value,
+    time:document.getElementById("bookingTime").value,
+    price:Number(document.getElementById("bookingPrice").value),
+    address:document.getElementById("bookingAddress").value.trim(),
+    notes:document.getElementById("bookingNotes").value.trim(),
+    status:"pending",
+    createdAt:new Date().toISOString()
+  };
+
+  if (!item.name || !item.phone || !item.vehicle || !item.service || !item.date || !item.time) {
+    alert("Merci de remplir tous les champs obligatoires.");
+    return;
+  }
+
+  reservations.push(item);
+  saveData();
+
+  this.reset();
+  document.getElementById("bookingDate").value = localDateString();
+
+  alert("La réservation a bien été ajoutée.");
+  showPage("reservations");
+});
+
+function acceptReservation(id) {
+  const item = reservations.find(r => r.id === id);
+  if (!item) return;
+
+  item.status = "accepted";
+  item.acceptedAt = new Date().toISOString();
+
+  saveData();
 }
-function editClient(id){
- const c=db.clients.find(x=>x.id===id);
- if(!c)return;
- document.getElementById("clientEditId").value=c.id;
- document.getElementById("newName").value=c.name;
- document.getElementById("newPhone").value=c.phone||"";
- document.getElementById("clientFormTitle").textContent="Modifier le client";
- document.getElementById("cancelClientEdit").classList.remove("hidden");
- window.scrollTo(0,0);
+
+function refuseReservation(id) {
+  const item = reservations.find(r => r.id === id);
+  if (!item) return;
+
+  if (!confirm("Voulez-vous vraiment refuser cette réservation ?")) return;
+
+  item.status = "refused";
+  saveData();
 }
-function cancelClientEdit(){
- document.getElementById("clientEditId").value="";
- document.getElementById("newName").value="";
- document.getElementById("newPhone").value="";
- document.getElementById("clientFormTitle").textContent="Ajouter un client";
- document.getElementById("cancelClientEdit").classList.add("hidden");
+
+function updateStatus(id, status) {
+  const item = reservations.find(r => r.id === id);
+  if (!item) return;
+
+  item.status = status;
+  saveData();
 }
-function deleteClient(id){
- if(!confirm("Supprimer ce client du répertoire ?"))return;
- db.clients=db.clients.filter(c=>c.id!==id);
- persist();
+
+function formatDate(value) {
+  if (!value) return "";
+  const parts = value.split("-");
+  if (parts.length !== 3) return value;
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
 }
-function renderClients(){
- const q=(document.getElementById("directorySearch").value||"").toLowerCase().trim();
- const list=db.clients.filter(c=>(c.name+" "+(c.phone||"")).toLowerCase().includes(q));
- document.getElementById("clientList").innerHTML=list.length?list.map(c=>`
- <div class="item">
-  <strong>${esc(c.name)}</strong>
-  <p class="muted">${esc(c.phone||"Téléphone non renseigné")}</p>
-  <div class="actions">
-   <button class="secondary small" onclick="editClient(${c.id})">Modifier</button>
-   <button class="danger small" onclick="deleteClient(${c.id})">Supprimer</button>
-  </div>
- </div>`).join(""):'<div class="empty">Aucun client enregistré.</div>';
+
+function statusLabel(status) {
+  if (status === "accepted") return "À faire";
+  if (status === "progress") return "En cours";
+  if (status === "done") return "Terminée";
+  if (status === "refused") return "Refusée";
+  return "En attente";
 }
-function createInvoice(id){
- const w=db.washes.find(x=>x.id===id);
- if(!w)return;
- const win=window.open("","_blank");
- if(!win){alert("Autorise les fenêtres pop-up pour imprimer la facture.");return}
- const html=`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>Facture RIZOU</title>
- <style>body{font-family:Arial;padding:35px;color:#19352b}h1{color:#087653}hr{border:0;border-top:1px solid #ddd;margin:22px 0}.total{font-size:22px;font-weight:bold;color:#087653}</style>
- </head><body>
- <h1>RIZOU ÉCOLAVAGE</h1><h2>Facture</h2>
- <p>Date : ${esc(w.date)}</p><p>Client : ${esc(w.name)}</p><p>Téléphone : ${esc(w.phone)}</p>
- <p>Véhicule : ${esc(w.make)} ${esc(w.model)} ${esc(w.plate)}</p>
- <p>Prestation : ${esc(w.service)}</p><p>Moyen de paiement : ${esc(w.payment)}</p>
- <hr><p>Montant HT : ${money(w.ht)}</p><p>TVA (${w.vat} %) : ${money(w.tax)}</p>
- <p class="total">Total TTC : ${money(w.price)}</p>
- <script>window.onload=()=>window.print()<\/script></body></html>`;
- win.document.open();win.document.write(html);win.document.close();
+
+function statusClass(status) {
+  if (status === "accepted") return "";
+  if (status === "progress") return "progress";
+  if (status === "done") return "done";
+  if (status === "refused") return "refused";
+  return "pending";
 }
-function refreshHome(){
- const list=db.washes.filter(w=>w.date===today());
- document.getElementById("homeCount").textContent=list.length;
- document.getElementById("homeTotal").textContent=money(list.reduce((s,w)=>s+Number(w.price),0));
- document.getElementById("recent").innerHTML=list.slice(0,4).map(w=>`
- <div class="item">
-  <div class="itemtop"><strong>${esc(w.name)}</strong><span class="price">${money(w.price)}</span></div>
-  <div class="muted">${esc(w.service)} · ${esc(w.status)}</div>
- </div>`).join("")||'<div class="empty">Aucune prestation enregistrée aujourd’hui.</div>';
+
+function renderReservationCard(r) {
+  let actions = "";
+
+  if (r.status === "pending") {
+    actions = `
+      <div class="reservation-actions">
+        <button class="primary" onclick="acceptReservation(${r.id})">Accepter</button>
+        <button class="danger" onclick="refuseReservation(${r.id})">Refuser</button>
+      </div>`;
+  } else if (r.status === "accepted") {
+    actions = `
+      <div class="reservation-actions">
+        <button class="primary" onclick="updateStatus(${r.id},'progress')">Démarrer</button>
+      </div>`;
+  } else if (r.status === "progress") {
+    actions = `
+      <div class="reservation-actions">
+        <button class="primary" onclick="updateStatus(${r.id},'done')">Terminer le lavage</button>
+      </div>`;
+  }
+
+  return `
+    <article class="reservation-card">
+      <div class="reservation-top">
+        <div>
+          <h3>${escapeHTML(r.name)}</h3>
+          <div class="reservation-price">${money(r.price)} TTC</div>
+        </div>
+        <span class="pill ${statusClass(r.status)}">${statusLabel(r.status)}</span>
+      </div>
+      <div class="reservation-details">
+        <b>Véhicule :</b> ${escapeHTML(r.vehicle)}<br>
+        <b>Prestation :</b> ${escapeHTML(r.service)}<br>
+        <b>Date :</b> ${formatDate(r.date)} à ${escapeHTML(r.time)}<br>
+        <b>Téléphone :</b> ${escapeHTML(r.phone)}<br>
+        <b>Origine :</b> ${escapeHTML(r.source || "Client enregistré")}
+        ${r.address ? `<br><b>Adresse :</b> ${escapeHTML(r.address)}` : ""}
+        ${r.notes ? `<br><b>Notes :</b> ${escapeHTML(r.notes)}` : ""}
+      </div>
+      ${actions}
+    </article>`;
 }
-function refresh(){
- refreshHome();
- renderDay();
- renderClients();
+
+function renderReservations() {
+  const container = document.getElementById("reservationList");
+
+  const filtered = reservations
+    .filter(r => currentFilter === "all" || r.status === currentFilter)
+    .slice()
+    .sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+  document.getElementById("reservationBadge").textContent =
+    reservations.length + (reservations.length > 1 ? " demandes" : " demande");
+
+  container.innerHTML = filtered.length
+    ? filtered.map(renderReservationCard).join("")
+    : '<div class="empty">Aucune réservation dans cette catégorie.</div>';
 }
-document.getElementById("dayDate").value=today();
-calculate();
-refresh();
+
+function setFilter(filter, button) {
+  currentFilter = filter;
+
+  document.querySelectorAll(".filter-button").forEach(el => {
+    el.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+  renderReservations();
+}
+
+function renderDaily() {
+  const selectedDate = document.getElementById("dayPicker").value || localDateString();
+
+  const items = reservations
+    .filter(r => r.date === selectedDate && ["accepted","progress","done"].includes(r.status))
+    .sort((a,b) => a.time.localeCompare(b.time));
+
+  const total = items.reduce((sum,r) => sum + Number(r.price || 0), 0);
+  const todo = items.filter(r => r.status === "accepted").length;
+  const progress = items.filter(r => r.status === "progress").length;
+  const done = items.filter(r => r.status === "done").length;
+
+  document.getElementById("dayClientCount").textContent = items.length;
+  document.getElementById("dayRevenue").textContent = money(total);
+  document.getElementById("dayBadge").textContent =
+    items.length + (items.length > 1 ? " rendez-vous" : " rendez-vous");
+
+  document.getElementById("summaryRevenue").textContent = money(total) + " TTC";
+  document.getElementById("summaryTodo").textContent = todo;
+  document.getElementById("summaryProgress").textContent = progress;
+  document.getElementById("summaryDone").textContent = done;
+
+  const container = document.getElementById("dailyList");
+
+  if (!items.length) {
+    container.innerHTML = `
+      <div class="empty">
+        <i data-lucide="calendar-x" style="width:28px;height:28px;margin-bottom:8px"></i><br>
+        Aucune réservation acceptée pour cette date.<br>
+        Les réservations apparaîtront ici après acceptation.
+      </div>`;
+    refreshIcons();
+    return;
+  }
+
+  container.innerHTML = items.map(r => {
+    let action = "";
+
+    if (r.status === "accepted") {
+      action = `<button class="primary" onclick="updateStatus(${r.id},'progress')">Démarrer le lavage</button>`;
+    } else if (r.status === "progress") {
+      action = `<button class="primary" onclick="updateStatus(${r.id},'done')">Terminer le lavage</button>`;
+    } else {
+      action = `<button class="secondary" disabled>Lavage terminé</button>`;
+    }
+
+    return `
+      <article class="day-card">
+        <div class="day-card-top">
+          <span class="day-time">${escapeHTML(r.time)}</span>
+          <span class="pill ${statusClass(r.status)}">${statusLabel(r.status)}</span>
+        </div>
+
+        <div class="vehicle-row">
+          <div class="vehicle-photo">
+            <div class="vehicle-placeholder">
+              <i data-lucide="car-front"></i>
+              <span>Véhicule</span>
+            </div>
+          </div>
+
+          <div class="vehicle-info">
+            <h3>${escapeHTML(r.name)}</h3>
+            <p>${escapeHTML(r.vehicle)}</p>
+            <p>${escapeHTML(r.service)}</p>
+            <div class="vehicle-price">${money(r.price)} TTC</div>
+          </div>
+        </div>
+
+        <div class="source-line">
+          ${escapeHTML(r.source || "Client enregistré")} · ${escapeHTML(r.phone)}
+          ${r.address ? `<br>Lieu : ${escapeHTML(r.address)}` : ""}
+        </div>
+
+        <div class="day-actions">
+          ${action}
+          <button class="secondary" onclick="showPage('clients')">Voir les clients</button>
+        </div>
+      </article>`;
+  }).join("");
+
+  refreshIcons();
+}
+
+function renderClients() {
+  const container = document.getElementById("clientList");
+  const query = (document.getElementById("clientSearch").value || "").toLowerCase();
+
+  const unique = [];
+
+  reservations.forEach(r => {
+    const existing = unique.find(c => c.phone === r.phone);
+    if (!existing) unique.push(r);
+  });
+
+  const filtered = unique.filter(c =>
+    c.name.toLowerCase().includes(query) ||
+    c.phone.toLowerCase().includes(query)
+  );
+
+  container.innerHTML = filtered.length
+    ? filtered.map(c => `
+      <div class="client-line">
+        <div class="avatar">${escapeHTML(c.name.charAt(0).toUpperCase())}</div>
+        <div>
+          <strong>${escapeHTML(c.name)}</strong>
+          <small>${escapeHTML(c.phone)}</small>
+        </div>
+      </div>
+    `).join("")
+    : '<div class="empty">Aucun client trouvé.</div>';
+}
+
+function renderHome() {
+  const today = localDateString();
+
+  const todayItems = reservations.filter(r =>
+    r.date === today &&
+    ["accepted","progress","done"].includes(r.status)
+  );
+
+  const revenue = todayItems.reduce((sum,r) => sum + Number(r.price || 0), 0);
+  const uniquePhones = new Set(reservations.map(r => r.phone));
+  const pending = reservations.filter(r => r.status === "pending").length;
+
+  document.getElementById("pendingCount").textContent = pending;
+  document.getElementById("clientCount").textContent = uniquePhones.size;
+  document.getElementById("todayCountHome").textContent = todayItems.length;
+  document.getElementById("todayRevenueHome").textContent = money(revenue);
+}
+
+function refreshIcons() {
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderAll() {
+  renderHome();
+  renderReservations();
+  renderDaily();
+  renderClients();
+  refreshIcons();
+}
+
+renderAll();
 </script>
+
 </body>
 </html>
