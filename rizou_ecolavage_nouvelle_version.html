@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#073b78">
+<title>RIZOU ÉCOLAVAGE</title>
+<style>
+:root{--navy:#073b78;--blue:#1266c5;--sky:#eaf3ff;--ink:#17243a;--muted:#718096;--line:#e4eaf2;--bg:#f4f7fb;--white:#fff;--green:#15966a;--orange:#e99a24;--red:#d94b55;--shadow:0 8px 26px rgba(20,54,94,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:94px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;min-height:100vh}
+header{background:linear-gradient(135deg,#062e60,#1266c5);color:white;padding:22px 18px 26px;border-radius:0 0 25px 25px;box-shadow:var(--shadow)}
+.topline{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:850;font-size:19px;letter-spacing:.7px}.brand span{color:#a9d2ff}.avatar{width:38px;height:38px;border-radius:50%;background:#ffffff24;display:grid;place-items:center;font-weight:800;border:1px solid #ffffff50}
+.hello{margin-top:22px;font-size:13px;color:#d4e7ff}.headtitle{font-size:25px;font-weight:800;margin:4px 0}.sub{color:#d4e7ff;font-size:13px}
+main{padding:18px 15px 20px}.page{display:none}.page.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;margin:3px 2px 14px}.section-head h2{font-size:20px;margin:0}.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:2px 0 20px}.stat{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow)}.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin-top:7px;color:var(--navy)}.stat .ico{float:right;background:var(--sky);color:var(--blue);padding:7px;border-radius:10px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}.cardtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.person{font-weight:750}.vehicle{color:var(--muted);font-size:13px;margin-top:4px}.price{font-weight:850;color:var(--navy);font-size:19px;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;color:var(--muted);font-size:12px}.tag{padding:6px 9px;border-radius:20px;background:#eef3f8;color:#526174;font-size:11px;font-weight:700}.tag.todo{background:#fff3dc;color:#9a650d}.tag.progress{background:#e8f2ff;color:#1763b4}.tag.done{background:#e5f7ef;color:#13764f}
+.actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:10px 13px;font-weight:700;font-size:13px}.primary{background:var(--blue);color:white}.secondary{background:var(--sky);color:var(--navy)}.ghost{background:#f1f4f8;color:#526174}.danger{background:#fff0f0;color:var(--red)}
+.empty{text-align:center;padding:30px 15px;color:var(--muted);background:white;border:1px dashed #cbd6e4;border-radius:16px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:750;color:#526174}.field input,.field select,.field textarea{width:100%;border:1px solid #dce4ee;border-radius:11px;padding:12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1266c51a}
+.bigbtn{width:100%;padding:14px;border:0;border-radius:13px;background:var(--blue);color:white;font-weight:800;margin-top:5px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:9px max(10px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.navinner{width:100%;max-width:760px;display:grid;grid-template-columns:1fr 1fr 1.15fr 1fr;gap:4px}.navbtn{border:0;background:transparent;color:#7c899a;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:4px 2px}.navbtn .symbol{font-size:19px}.navbtn.active{color:var(--blue)}.navbtn.center .symbol{background:var(--blue);color:white;border-radius:15px;width:48px;height:42px;display:grid;place-items:center;font-size:23px;margin-top:-17px;box-shadow:0 5px 14px #1266c544}
+.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:13px;background:white}
+.notice{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 2px}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+@media(min-width:650px){main{padding:22px 22px}.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="topline"><div class="brand">RIZOU <span>ÉCOLAVAGE</span></div><div class="avatar">R</div></div>
+ <div class="hello">ESPACE PROFESSIONNEL</div>
+ <div class="headtitle" id="headerTitle">Bonjour 👋</div>
+ <div class="sub" id="todayLabel"></div>
+</header>
+<main>
+<section class="page active" id="home">
+ <div class="section-head"><h2>Vue d’ensemble</h2><span class="muted">Aujourd’hui</span></div>
+ <div class="stats">
+  <div class="stat"><span class="ico">🚗</span><small>Interventions</small><strong id="homeCount">0</strong></div>
+  <div class="stat"><span class="ico">€</span><small>Chiffre d’affaires prévu</small><strong id="homeRevenue">0 €</strong></div>
+  <div class="stat"><span class="ico">👥</span><small>Clients enregistrés</small><strong id="homeClients">0</strong></div>
+  <div class="stat"><span class="ico">✓</span><small>Terminées</small><strong id="homeDone">0</strong></div>
+ </div>
+ <div class="section-head"><h2>Prochaines interventions</h2><button class="btn secondary" onclick="showPage('day')">Tout voir</button></div>
+ <div id="homeList"></div>
+ <p class="notice">Les données de cette première version sont enregistrées sur cet appareil. La synchronisation multi-utilisateurs nécessitera le serveur Java et la base de données.</p>
+</section>
+
+<section class="page" id="day">
+ <div class="section-head"><div><h2>Feuille du jour</h2><div class="muted">Vos interventions classées par heure</div></div><button class="btn primary" onclick="showPage('wash')">+ Ajouter</button></div>
+ <div class="stats">
+  <div class="stat"><small>Clients aujourd’hui</small><strong id="dayCount">0</strong></div>
+  <div class="stat"><small>Total prévu TTC</small><strong id="dayRevenue">0 €</strong></div>
+ </div>
+ <div id="dayList"></div>
+</section>
+
+<section class="page" id="wash">
+ <div class="section-head"><div><h2>Nouvelle intervention</h2><div class="muted">Enregistrer un lavage</div></div></div>
+ <form id="washForm" class="card">
+  <div class="formgrid">
+   <div class="field full"><label>Nom du client *</label><input id="clientName" required placeholder="Nom et prénom"></div>
+   <div class="field"><label>Téléphone</label><input id="clientPhone" type="tel" placeholder="06…"></div>
+   <div class="field"><label>Heure *</label><input id="washTime" type="time" required></div>
+   <div class="field"><label>Marque du véhicule *</label><input id="carBrand" required placeholder="Ex. Renault"></div>
+   <div class="field"><label>Modèle *</label><input id="carModel" required placeholder="Ex. Clio"></div>
+   <div class="field full"><label>Prestation *</label><select id="service" required><option value="">Choisir une prestation</option><option>Lavage extérieur</option><option>Nettoyage intérieur</option><option>Intérieur + extérieur</option><option>Nettoyage complet premium</option><option>Détachage sièges / moquettes</option><option>Polissage / lustrage</option><option>Autre prestation</option></select></div>
+   <div class="field"><label>Prix TTC (€) *</label><input id="price" type="number" min="0" step=".01" required placeholder="60"></div>
+   <div class="field"><label>Origine</label><select id="origin"><option>Client enregistré</option><option>Réservation en ligne</option><option>Téléphone</option><option>Autre</option></select></div>
+  </div>
+  <button class="bigbtn" type="submit">Enregistrer l’intervention</button>
+ </form>
+ <p class="notice">Après enregistrement, l’intervention apparaît dans la Feuille du jour et le client est ajouté à votre fichier clients.</p>
+</section>
+
+<section class="page" id="clients">
+ <div class="section-head"><div><h2>Clients</h2><div class="muted">Votre fichier clients</div></div></div>
+ <input class="search" id="clientSearch" placeholder="Rechercher un client ou un téléphone…" oninput="renderClients()">
+ <div id="clientList"></div>
+</section>
+</main>
+<nav><div class="navinner">
+ <button class="navbtn active" data-page="home" onclick="showPage('home')"><span class="symbol">⌂</span>Accueil</button>
+ <button class="navbtn" data-page="day" onclick="showPage('day')"><span class="symbol">▤</span>Feuille du jour</button>
+ <button class="navbtn center" data-page="wash" onclick="showPage('wash')"><span class="symbol">+</span>LAVAGE</button>
+ <button class="navbtn" data-page="clients" onclick="showPage('clients')"><span class="symbol">♙</span>Clients</button>
+</div></nav>
+</div>
+<script>
+const KEY='rizou_ecolavage_v1';
+let interventions=JSON.parse(localStorage.getItem(KEY)||'[]');
+const euro=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const today=()=>new Date().toISOString().slice(0,10);
+const dateLabel=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+document.getElementById('todayLabel').textContent=dateLabel.charAt(0).toUpperCase()+dateLabel.slice(1);
+document.getElementById('washTime').value=new Date().toTimeString().slice(0,5);
+function save(){localStorage.setItem(KEY,JSON.stringify(interventions));renderAll()}
+function statusTag(s){return s==='Terminée'?'done':s==='En cours'?'progress':'todo'}
+function card(x){
+ return `<article class="card"><div class="cardtop"><div><div class="person">${esc(x.name)}</div><div class="vehicle">${esc(x.brand)} ${esc(x.model)} · ${esc(x.service)}</div></div><div class="price">${euro(x.price)}</div></div><div class="meta"><span>◷ ${esc(x.time)}</span><span>☎ ${esc(x.phone||'Non renseigné')}</span><span>↗ ${esc(x.origin)}</span></div><div class="actions"><span class="tag ${statusTag(x.status)}">${x.status}</span><button class="btn secondary" onclick="cycleStatus('${x.id}')">Changer statut</button><button class="btn ghost" onclick="makeInvoice('${x.id}')">Facture</button><button class="btn danger" onclick="removeItem('${x.id}')">Supprimer</button></div></article>`;
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function todayItems(){return interventions.filter(x=>x.date===today()).sort((a,b)=>a.time.localeCompare(b.time))}
+function renderAll(){
+ const list=todayItems(), revenue=list.reduce((s,x)=>s+Number(x.price),0), clients=[...new Map(interventions.map(x=>[x.phone||x.name,x])).values()];
+ document.getElementById('homeCount').textContent=list.length;document.getElementById('homeRevenue').textContent=euro(revenue);
+ document.getElementById('homeClients').textContent=clients.length;document.getElementById('homeDone').textContent=list.filter(x=>x.status==='Terminée').length;
+ document.getElementById('dayCount').textContent=list.length;document.getElementById('dayRevenue').textContent=euro(revenue);
+ document.getElementById('homeList').innerHTML=list.length?list.slice(0,3).map(card).join(''):'<div class="empty">Aucune intervention prévue aujourd’hui.<br>Ajoutez votre premier lavage avec le bouton LAVAGE.</div>';
+ document.getElementById('dayList').innerHTML=list.length?list.map(card).join(''):'<div class="empty">Aucune intervention pour aujourd’hui.</div>';
+ renderClients();
+}
+function renderClients(){
+ const q=(document.getElementById('clientSearch')?.value||'').toLowerCase();
+ const map=new Map();interventions.forEach(x=>{let k=x.phone||x.name;if(!map.has(k)||map.get(k).date<x.date)map.set(k,x)});
+ const arr=[...map.values()].filter(x=>(x.name+' '+x.phone).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+ document.getElementById('clientList').innerHTML=arr.length?arr.map(x=>`<div class="card"><div class="person">${esc(x.name)}</div><div class="vehicle">${esc(x.phone||'Téléphone non renseigné')}</div><div class="meta"><span>Dernier véhicule : ${esc(x.brand)} ${esc(x.model)}</span><span>Dernière visite : ${new Date(x.date+'T12:00:00').toLocaleDateString('fr-FR')}</span></div></div>`).join(''):'<div class="empty">Aucun client trouvé.</div>';
+}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ const titles={home:'Bonjour 👋',day:'Votre journée',wash:'Nouveau lavage',clients:'Vos clients'};
+ document.getElementById('headerTitle').textContent=titles[id]||'RIZOU ÉCOLAVAGE';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('washForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const x={id:Date.now().toString(),date:today(),name:clientName.value.trim(),phone:clientPhone.value.trim(),time:washTime.value,brand:carBrand.value.trim(),model:carModel.value.trim(),service:service.value,price:Number(price.value),origin:origin.value,status:'À faire'};
+ interventions.push(x);save();e.target.reset();washTime.value=new Date().toTimeString().slice(0,5);showPage('day');
+});
+function cycleStatus(id){const x=interventions.find(x=>x.id===id);if(!x)return;x.status=x.status==='À faire'?'En cours':x.status==='En cours'?'Terminée':'À faire';save()}
+function removeItem(id){if(confirm('Supprimer cette intervention ?')){interventions=interventions.filter(x=>x.id!==id);save()}}
+function makeInvoice(id){const x=interventions.find(x=>x.id===id);if(!x)return;alert('La création de facture sera ajoutée dans le module Facturation facultatif.\\n\\nClient : '+x.name+'\\nPrestation : '+x.service+'\\nTotal TTC : '+euro(x.price)+'\\n\\nAucune facture n’a été créée.')}
+renderAll();
+</script>
+</body>
+</html>
