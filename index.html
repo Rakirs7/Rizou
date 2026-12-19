@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -52,7 +53,7 @@ main{padding:18px 15px 20px}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
 .field.full{grid-column:1/-1}
 .field label{font-size:12px;font-weight:750;color:#526174}
-.field input,.field select,.field textarea{width:100%;border:1px solid #dce4ee;border-radius:11px;padding:12px;background:#fff;color:var(--ink);outline:none}
+.field input,.field select,.field textarea{width:100%;border:1px solid #dce4ee;border-radius:11px;padding:12px;background:#fff;color:var(--ink);outline:none;min-width:0}
 .field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1266c51a}
 .bigbtn{width:100%;padding:14px;border:0;border-radius:13px;background:var(--blue);color:white;font-weight:800;margin-top:5px}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:9px max(10px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center}
@@ -65,14 +66,18 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#ffffffed;backd
 .notice{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 2px}
 hr{border:0;border-top:1px solid var(--line);margin:13px 0}
 
-/* Recherche des marques et modèles */
-.autocomplete{position:relative;width:100%}
-.suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;background:white;border:1px solid #dce4ee;border-radius:12px;box-shadow:0 8px 24px rgba(20,54,94,.15);max-height:230px;overflow-y:auto;z-index:50;display:none;-webkit-overflow-scrolling:touch}
+/* Recherche des marques et modèles - optimisée mobile */
+.field:focus-within{position:relative;z-index:60}
+.autocomplete{position:relative;width:100%;z-index:61}
+.autocomplete input{width:100%;min-width:0}
+.suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;background:white;border:1px solid #dce4ee;border-radius:12px;box-shadow:0 8px 24px rgba(20,54,94,.18);max-height:250px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;z-index:9999;display:none}
 .suggestions.show{display:block}
-.suggestion{padding:13px 14px;border-bottom:1px solid #edf1f6;cursor:pointer;font-size:14px;min-height:43px}
+.suggestion{padding:13px 14px;border-bottom:1px solid #edf1f6;cursor:pointer;font-size:14px;min-height:45px;display:flex;align-items:center;touch-action:manipulation}
 .suggestion:last-child{border-bottom:0}
-.suggestion:active{background:#eaf3ff}
+.suggestion:active,.suggestion:hover{background:#eaf3ff}
 .suggestion-empty{padding:13px;color:var(--muted);font-size:13px}
+.field input:disabled{background:#f1f4f8;color:#8995a5}
+@media(max-width:420px){.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 @media(min-width:650px){main{padding:22px 22px}.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
@@ -119,7 +124,7 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
    <div class="field">
     <label>Marque du véhicule *</label>
     <div class="autocomplete">
-     <input id="carBrand" required placeholder="Rechercher une marque..." autocomplete="off">
+     <input id="carBrand" type="text" required placeholder="Tapez les premières lettres..." autocomplete="off" autocapitalize="words">
      <div id="brandSuggestions" class="suggestions"></div>
     </div>
    </div>
@@ -127,7 +132,7 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
    <div class="field">
     <label>Modèle *</label>
     <div class="autocomplete">
-     <input id="carModel" required placeholder="Choisissez d’abord une marque..." autocomplete="off" disabled>
+     <input id="carModel" type="text" required placeholder="Choisissez d’abord une marque..." autocomplete="off" autocapitalize="words" disabled>
      <div id="modelSuggestions" class="suggestions"></div>
     </div>
    </div>
@@ -158,7 +163,13 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
 
 <script>
 const KEY='rizou_ecolavage_v1';
-let interventions=JSON.parse(localStorage.getItem(KEY)||'[]');
+let interventions=[];
+try{
+ const stored=JSON.parse(localStorage.getItem(KEY)||'[]');
+ interventions=Array.isArray(stored)?stored:[];
+}catch(error){
+ interventions=[];
+}
 
 const euro=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(Number(n)||0);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -228,69 +239,88 @@ function showSuggestions(container,items,onSelect){
  }
 
  items.forEach(item=>{
-  const div=document.createElement('div');
-  div.className='suggestion';
-  div.textContent=item;
+  const option=document.createElement('div');
+  option.className='suggestion';
+  option.textContent=item;
+  option.setAttribute('role','option');
 
-  div.addEventListener('pointerdown',e=>{
-   e.preventDefault();
+  // pointerdown fonctionne avec le toucher sur iPhone et la souris.
+  option.addEventListener('pointerdown',event=>{
+   event.preventDefault();
    onSelect(item);
    container.classList.remove('show');
   });
 
-  container.appendChild(div);
+  container.appendChild(option);
  });
 
  container.classList.add('show');
 }
 
+function activateBrand(name){
+ selectedBrand=name;
+ brandInput.value=name;
+ modelInput.disabled=false;
+ modelInput.placeholder='Rechercher un modèle...';
+ modelInput.value='';
+ modelSuggestions.classList.remove('show');
+}
+
 function searchBrands(){
  const q=normalize(brandInput.value);
-
  const results=Object.keys(carCatalog)
- .filter(name=>normalize(name).includes(q))
- .sort((a,b)=>a.localeCompare(b,'fr'));
+  .filter(name=>normalize(name).includes(q))
+  .sort((a,b)=>a.localeCompare(b,'fr'));
 
- showSuggestions(brandSuggestions,results,name=>{
-  selectedBrand=name;
-  brandInput.value=name;
-  modelInput.disabled=false;
-  modelInput.placeholder='Rechercher un modèle...';
-  modelInput.value='';
-  modelSuggestions.classList.remove('show');
-  modelInput.focus();
- });
+ showSuggestions(brandSuggestions,results,activateBrand);
 }
 
 function searchModels(){
- if(!selectedBrand)return;
+ if(!selectedBrand || !carCatalog[selectedBrand])return;
 
  const q=normalize(modelInput.value);
- const results=carCatalog[selectedBrand].filter(name=>normalize(name).includes(q));
+ const results=carCatalog[selectedBrand]
+  .filter(name=>normalize(name).includes(q));
 
  showSuggestions(modelSuggestions,results,name=>{
   modelInput.value=name;
  });
 }
 
+/* Recherche de marque : saisie partielle ou marque complète */
 brandInput.addEventListener('input',()=>{
- selectedBrand='';
- modelInput.value='';
- modelInput.disabled=true;
- modelInput.placeholder='Choisissez d’abord une marque...';
- modelSuggestions.classList.remove('show');
+ const typed=brandInput.value;
+ const exactBrand=Object.keys(carCatalog).find(name=>normalize(name)===normalize(typed));
+
+ if(exactBrand){
+  selectedBrand=exactBrand;
+  modelInput.disabled=false;
+  modelInput.placeholder='Rechercher un modèle...';
+ }else{
+  selectedBrand='';
+  modelInput.value='';
+  modelInput.disabled=true;
+  modelInput.placeholder='Choisissez d’abord une marque...';
+  modelSuggestions.classList.remove('show');
+ }
+
  searchBrands();
 });
 
 brandInput.addEventListener('focus',searchBrands);
-modelInput.addEventListener('input',searchModels);
-modelInput.addEventListener('focus',searchModels);
 
-document.addEventListener('click',e=>{
- if(!e.target.closest('#carBrand')&&!e.target.closest('#brandSuggestions')){
+/* Recherche du modèle dès la saisie */
+modelInput.addEventListener('input',searchModels);
+modelInput.addEventListener('focus',()=>{
+ if(selectedBrand)searchModels();
+});
+
+/* Fermer les listes quand on touche ailleurs */
+document.addEventListener('pointerdown',event=>{
+ if(!event.target.closest('#carBrand')&&!event.target.closest('#brandSuggestions')){
   brandSuggestions.classList.remove('show');
  }
- if(!e.target.closest('#carModel')&&!e.target.closest('#modelSuggestions')){
+ if(!event.target.closest('#carModel')&&!event.target.closest('#modelSuggestions')){
   modelSuggestions.classList.remove('show');
  }
 });
@@ -378,15 +408,19 @@ document.getElementById('washForm').addEventListener('submit',e=>{
 
  const brandMatch=Object.keys(carCatalog).find(name=>normalize(name)===normalize(brandInput.value));
  if(!brandMatch){
-  alert('Veuillez sélectionner une marque dans la liste.');
+  alert('Veuillez saisir ou sélectionner une marque présente dans la liste.');
   brandInput.focus();
+  searchBrands();
   return;
  }
 
  const modelMatch=carCatalog[brandMatch].find(name=>normalize(name)===normalize(modelInput.value));
  if(!modelMatch){
-  alert('Veuillez sélectionner un modèle correspondant à cette marque.');
+  selectedBrand=brandMatch;
+  modelInput.disabled=false;
+  alert('Veuillez saisir ou sélectionner un modèle correspondant à cette marque.');
   modelInput.focus();
+  searchModels();
   return;
  }
 
