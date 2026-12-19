@@ -65,8 +65,8 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
    <div class="field full"><label>Nom du client *</label><input id="clientName" required placeholder="Nom et prénom"></div>
    <div class="field"><label>Téléphone</label><input id="clientPhone" type="tel" placeholder="06…"></div>
    <div class="field"><label>Heure *</label><input id="washTime" type="time" required></div>
-   <div class="field"><label>Marque du véhicule *</label><input id="carBrand" required placeholder="Ex. Renault"></div>
-   <div class="field"><label>Modèle *</label><input id="carModel" required placeholder="Ex. Clio"></div>
+   <div class="field"><label>Marque du véhicule *</label><input id="carBrand" list="brandList" required placeholder="Tapez une marque (ex. Renault)" autocomplete="off"><datalist id="brandList"></datalist></div>
+   <div class="field"><label>Modèle *</label><input id="carModel" list="modelList" required placeholder="Choisissez d’abord une marque" autocomplete="off"><datalist id="modelList"></datalist></div>
    <div class="field full"><label>Prestation *</label><select id="service" required><option value="">Choisir une prestation</option><option>Lavage extérieur</option><option>Nettoyage intérieur</option><option>Intérieur + extérieur</option><option>Nettoyage complet premium</option><option>Détachage sièges / moquettes</option><option>Polissage / lustrage</option><option>Autre prestation</option></select></div>
    <div class="field"><label>Prix TTC (€) *</label><input id="price" type="number" min="0" step=".01" required placeholder="60"></div>
    <div class="field"><label>Origine</label><select id="origin"><option>Client enregistré</option><option>Réservation en ligne</option><option>Téléphone</option><option>Autre</option></select></div>
@@ -97,10 +97,68 @@ const today=()=>new Date().toISOString().slice(0,10);
 const dateLabel=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
 document.getElementById('todayLabel').textContent=dateLabel.charAt(0).toUpperCase()+dateLabel.slice(1);
 document.getElementById('washTime').value=new Date().toTimeString().slice(0,5);
+
+// Catalogue de marques et modèles pour la recherche assistée.
+const carCatalog={
+ 'Alfa Romeo':['Giulia','Giulietta','Stelvio','Tonale','MiTo','147','156','159'],
+ 'Audi':['A1','A3','A4','A5','A6','A7','A8','Q2','Q3','Q5','Q7','Q8','TT','e-tron'],
+ 'BMW':['Série 1','Série 2','Série 3','Série 4','Série 5','Série 6','Série 7','X1','X2','X3','X4','X5','X6','X7','Z4','i3','i4','iX'],
+ 'Citroën':['C1','C2','C3','C3 Aircross','C4','C4 Cactus','C4 Picasso','C5','C5 Aircross','Berlingo','Jumpy','SpaceTourer'],
+ 'Cupra':['Born','Formentor','Leon','Ateca','Tavascan'],
+ 'Dacia':['Sandero','Sandero Stepway','Logan','Duster','Jogger','Spring','Lodgy','Dokker'],
+ 'DS Automobiles':['DS 3','DS 3 Crossback','DS 4','DS 5','DS 7','DS 9'],
+ 'Fiat':['500','500X','500L','Panda','Tipo','Punto','Bravo','Doblo','Ducato'],
+ 'Ford':['Fiesta','Focus','Mondeo','Puma','Kuga','EcoSport','Edge','Mustang','Ranger','Transit'],
+ 'Honda':['Civic','Jazz','HR-V','CR-V','ZR-V','Accord','e:Ny1'],
+ 'Hyundai':['i10','i20','i30','Bayon','Kona','Tucson','Santa Fe','Ioniq 5','Ioniq 6'],
+ 'Jaguar':['XE','XF','XJ','E-Pace','F-Pace','I-Pace','F-Type'],
+ 'Jeep':['Renegade','Compass','Cherokee','Grand Cherokee','Wrangler','Avenger'],
+ 'Kia':['Picanto','Rio','Ceed','Stonic','Niro','Sportage','Sorento','EV3','EV6','EV9'],
+ 'Land Rover':['Defender','Discovery','Discovery Sport','Range Rover','Range Rover Evoque','Range Rover Sport','Range Rover Velar'],
+ 'Lexus':['CT','IS','ES','NX','RX','UX','RZ','LS'],
+ 'Mazda':['Mazda 2','Mazda 3','Mazda 6','CX-3','CX-30','CX-5','CX-60','MX-5'],
+ 'Mercedes-Benz':['Classe A','Classe B','Classe C','Classe CLA','Classe CLS','Classe E','Classe S','GLA','GLB','GLC','GLE','GLS','Classe G','EQA','EQB','EQE','EQS','Vito'],
+ 'Mini':['Mini','Mini 5 portes','Clubman','Countryman','Cabrio','Aceman'],
+ 'Mitsubishi':['Space Star','ASX','Eclipse Cross','Outlander','L200'],
+ 'Nissan':['Micra','Juke','Qashqai','X-Trail','Leaf','Ariya','Navara','Townstar'],
+ 'Opel':['Adam','Corsa','Astra','Insignia','Crossland','Mokka','Grandland','Combo','Zafira'],
+ 'Peugeot':['108','208','308','408','508','2008','3008','5008','Rifter','Partner','Expert','Traveller'],
+ 'Porsche':['718 Cayman','718 Boxster','911','Panamera','Macan','Cayenne','Taycan'],
+ 'Renault':['Twingo','Clio','Captur','Mégane','Scénic','Grand Scénic','Kadjar','Austral','Espace','Arkana','Koleos','Zoe','Talisman','Kangoo','Trafic','Master','Rafale'],
+ 'Rolls-Royce':['Ghost','Phantom','Wraith','Dawn','Cullinan','Spectre'],
+ 'Range Rover':['Range Rover','Range Rover Sport','Range Rover Velar','Range Rover Evoque'],
+ 'Seat':['Mii','Ibiza','Leon','Arona','Ateca','Tarraco'],
+ 'Skoda':['Fabia','Scala','Octavia','Superb','Kamiq','Karoq','Kodiaq','Enyaq'],
+ 'Smart':['fortwo','forfour','#1','#3'],
+ 'Suzuki':['Swift','Ignis','Vitara','S-Cross','Across','Jimny'],
+ 'Tesla':['Model 3','Model S','Model X','Model Y','Cybertruck'],
+ 'Toyota':['Aygo','Yaris','Yaris Cross','Corolla','C-HR','Prius','Camry','RAV4','Highlander','Land Cruiser','Hilux','Proace'],
+ 'Volkswagen':['up!','Polo','Golf','T-Cross','T-Roc','Tiguan','Touareg','Passat','Arteon','Touran','ID.3','ID.4','ID.5','ID.7','Caddy','Transporter'],
+ 'Volvo':['EX30','EX40','EC40','XC40','XC60','XC90','S60','S90','V60','V90']
+};
+const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const brandInput=document.getElementById('carBrand');
+const modelInput=document.getElementById('carModel');
+const brandList=document.getElementById('brandList');
+const modelList=document.getElementById('modelList');
+function fillBrands(){
+ const q=normalize(brandInput.value);
+ brandList.innerHTML=Object.keys(carCatalog).filter(name=>normalize(name).startsWith(q)).sort((a,b)=>a.localeCompare(b,'fr')).map(name=>`<option value="${esc(name)}"></option>`).join('');
+}
+function fillModels(){
+ const brand=Object.keys(carCatalog).find(name=>normalize(name)===normalize(brandInput.value));
+ const q=normalize(modelInput.value);
+ const models=brand?carCatalog[brand]:[];
+ modelList.innerHTML=models.filter(name=>normalize(name).startsWith(q)).map(name=>`<option value="${esc(name)}"></option>`).join('');
+}
+brandInput.addEventListener('input',()=>{fillBrands();modelInput.value='';modelList.innerHTML='';fillModels()});
+brandInput.addEventListener('change',()=>{const match=Object.keys(carCatalog).find(name=>normalize(name)===normalize(brandInput.value));if(match)brandInput.value=match;modelInput.value='';fillModels()});
+modelInput.addEventListener('input',fillModels);
+
 function save(){localStorage.setItem(KEY,JSON.stringify(interventions));renderAll()}
 function statusTag(s){return s==='Terminée'?'done':s==='En cours'?'progress':'todo'}
 function card(x){
- return `<article class="card"><div class="cardtop"><div><div class="person">${esc(x.name)}</div><div class="vehicle">${esc(x.brand)} ${esc(x.model)} · ${esc(x.service)}</div></div><div class="price">${euro(x.price)}</div></div><div class="meta"><span>◷ ${esc(x.time)}</span><span>☎ ${esc(x.phone||'Non renseigné')}</span><span>↗ ${esc(x.origin)}</span></div><div class="actions"><span class="tag ${statusTag(x.status)}">${x.status}</span><button class="btn secondary" onclick="cycleStatus('${x.id}')">Changer statut</button><button class="btn ghost" onclick="makeInvoice('${x.id}')">Facture</button><button class="btn danger" onclick="removeItem('${x.id}')">Supprimer</button></div></article>`;
+ return `<article class="card"><div class="cardtop"><div><div class="person">${esc(x.name)}</div><div class="vehicle">${esc(x.brand)} ${esc(x.model)} · ${esc(x.service)}</div></div><div class="price">${euro(x.price)}</div></div><div class="meta"><span>◷ ${esc(x.time)}</span><span>☎ ${esc(x.phone||'Non renseigné')}</span><span>↗ ${esc(x.origin)}</span></div><div class="actions"><span class="tag ${statusTag(x.status)}">${esc(x.status)}</span><button class="btn secondary" onclick="cycleStatus('${x.id}')">Changer statut</button><button class="btn ghost" onclick="makeInvoice('${x.id}')">Facture</button><button class="btn danger" onclick="removeItem('${x.id}')">Supprimer</button></div></article>`;
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function todayItems(){return interventions.filter(x=>x.date===today()).sort((a,b)=>a.time.localeCompare(b.time))}
@@ -128,12 +186,12 @@ function showPage(id){
 }
 document.getElementById('washForm').addEventListener('submit',e=>{
  e.preventDefault();
- const x={id:Date.now().toString(),date:today(),name:clientName.value.trim(),phone:clientPhone.value.trim(),time:washTime.value,brand:carBrand.value.trim(),model:carModel.value.trim(),service:service.value,price:Number(price.value),origin:origin.value,status:'À faire'};
- interventions.push(x);save();e.target.reset();washTime.value=new Date().toTimeString().slice(0,5);showPage('day');
+ const x={id:Date.now().toString(),date:today(),name:document.getElementById('clientName').value.trim(),phone:document.getElementById('clientPhone').value.trim(),time:document.getElementById('washTime').value,brand:brandInput.value.trim(),model:modelInput.value.trim(),service:document.getElementById('service').value,price:Number(document.getElementById('price').value),origin:document.getElementById('origin').value,status:'À faire'};
+ interventions.push(x);save();e.target.reset();document.getElementById('washTime').value=new Date().toTimeString().slice(0,5);modelList.innerHTML='';showPage('day');
 });
 function cycleStatus(id){const x=interventions.find(x=>x.id===id);if(!x)return;x.status=x.status==='À faire'?'En cours':x.status==='En cours'?'Terminée':'À faire';save()}
 function removeItem(id){if(confirm('Supprimer cette intervention ?')){interventions=interventions.filter(x=>x.id!==id);save()}}
-function makeInvoice(id){const x=interventions.find(x=>x.id===id);if(!x)return;alert('La création de facture sera ajoutée dans le module Facturation facultatif.\\n\\nClient : '+x.name+'\\nPrestation : '+x.service+'\\nTotal TTC : '+euro(x.price)+'\\n\\nAucune facture n’a été créée.')}
+function makeInvoice(id){const x=interventions.find(x=>x.id===id);if(!x)return;alert('La création de facture sera ajoutée dans le module Facturation facultatif.\n\nClient : '+x.name+'\nPrestation : '+x.service+'\nTotal TTC : '+euro(x.price)+'\n\nAucune facture n’a été créée.')}
 renderAll();
 </script>
 </body>
